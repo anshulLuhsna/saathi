@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saathi UI Directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1f3a72; --navy-2:#2b4b8c; --orange:#f07c2e; --ink:#1d2433; --muted:#667085;
+  --line:#e4e7ec; --bg:#eef1f6; --green:#178a4c; --amber:#b45309; --red:#c62828;
+  --saffron:#ff9933; --cream:#fff8ef; --teal:#0f766e;
+  --page:#f6f7fb; --page-ink:#141824; --chip:#ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --page:#11141b; --page-ink:#e8ebf2; --chip:#1b2030; }
+}
+:root[data-theme="dark"]{ --page:#11141b; --page-ink:#e8ebf2; --chip:#1b2030; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--page-ink);font-family:Inter,"Noto Sans Devanagari",system-ui,sans-serif}
+header.top{position:sticky;top:0;z-index:50;background:var(--page);border-bottom:1px solid rgba(127,127,127,.2);padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+header.top h1{font-size:17px;margin:0 12px 0 0}
+.seg{display:inline-flex;border:1px solid rgba(127,127,127,.35);border-radius:10px;overflow:hidden}
+.seg button{background:var(--chip);color:var(--page-ink);border:0;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.intro{max-width:1100px;margin:14px auto 0;padding:0 16px;font-size:14px;line-height:1.5;opacity:.85}
+.dir-head{max-width:1500px;margin:26px auto 6px;padding:0 16px}
+.dir-head h2{margin:0;font-size:20px}
+.dir-head p{margin:4px 0 0;font-size:14px;opacity:.8;max-width:900px}
+.row{display:flex;gap:22px;overflow-x:auto;padding:14px 16px 26px;max-width:1500px;margin:0 auto;scroll-snap-type:x mandatory}
+figure{margin:0;flex:0 0 auto;scroll-snap-align:start}
+figcaption{font-size:13px;margin-top:8px;opacity:.8;text-align:center;max-width:390px}
+.phone{width:390px;height:844px;border-radius:44px;background:#000;padding:10px;box-shadow:0 18px 40px rgba(0,0,0,.25);position:relative}
+.screen{width:100%;height:100%;border-radius:36px;overflow:hidden;position:relative;background:#fff;color:var(--ink);font-family:"Noto Sans Devanagari",Inter,system-ui,sans-serif}
+.status{height:40px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font:600 14px Inter,sans-serif;color:#fff;background:var(--navy)}
+@media (max-width:440px){ .phone{transform:scale(.86);transform-origin:top left;margin-right:-55px;margin-bottom:-118px} }
+
+/* ---------- mock booking app (IRCTC-style layout, no logos) ---------- */
+.appbar{background:var(--navy);color:#fff;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;font:600 17px Inter,sans-serif}
+.appbar .glyph{width:26px;height:26px;border-radius:7px;background:#fff2;display:grid;place-items:center;font-size:15px}
+.appbar .sp{flex:1}
+.demo-foot{position:absolute;left:0;right:0;bottom:0;font:10px Inter,sans-serif;color:#98a2b3;text-align:center;padding:4px;background:#fff}
+.form{padding:14px 18px}
+.fld{border-bottom:1px solid var(--line);padding:10px 2px 8px}
+.fld label{display:block;font:12px Inter,sans-serif;color:var(--muted)}
+.fld .v{font:600 17px Inter,sans-serif;color:var(--ink);min-height:24px}
+.fld .v.ph{color:#667085;font-weight:500}
+.btn-or{display:block;width:100%;margin-top:14px;background:var(--orange);color:#fff;border:0;border-radius:6px;padding:13px;font:600 16px Inter,sans-serif}
+.res-head{background:#f3f5f9;padding:10px 16px;font:600 13px Inter,sans-serif;color:var(--navy);border-bottom:1px solid var(--line)}
+.train{margin:10px 12px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-family:Inter,sans-serif;background:#fff}
+.train .nm{font-weight:700;font-size:14px;color:var(--navy)}
+.train .tm{display:flex;justify-content:space-between;font-size:13px;margin:6px 0;color:var(--ink)}
+.train .tm b{font-size:16px}
+.cls{display:flex;gap:6px;flex-wrap:wrap}
+.cls span{border:1px solid var(--line);border-radius:6px;padding:5px 7px;font-size:11px;line-height:1.25;min-width:86px}
+.cls .av{color:var(--green);font-weight:700}
+.cls .wl{color:var(--amber);font-weight:700}
+.pform{padding:12px 16px;font-family:Inter,sans-serif}
+.pform h3{font-size:14px;margin:4px 0 8px;color:var(--navy)}
+.inp{border:1px solid #cfd4dc;border-radius:6px;padding:10px 12px;margin-bottom:9px;font-size:15px;color:var(--ink);background:#fff}
+.inp.ph{color:#667085}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pay{padding:12px 16px;font-family:Inter,sans-serif}
+.pay .tot{background:#f3f5f9;border-radius:8px;padding:12px;margin-bottom:10px;font-size:14px}
+.pay .tot b{font-size:20px;color:var(--navy)}
+.pay .opt{border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:8px;font-size:14px}
+
+/* ---------- shared Saathi pieces ---------- */
+.mic-pill{display:inline-flex;align-items:center;gap:6px;background:var(--red);color:#fff;border-radius:99px;padding:4px 10px;font:600 13px "Noto Sans Devanagari",Inter,sans-serif}
+.mic-pill i{width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1s infinite}
+.mic-pill.off{background:#475467}
+.mic-pill.off i{animation:none;opacity:.6}
+@keyframes blink{50%{opacity:.25}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,153,51,.75)}100%{box-shadow:0 0 0 16px rgba(255,153,51,0)}}
+.heard{font-size:15px;color:#475467;font-style:italic}
+.wave{display:flex;gap:4px;align-items:center;height:26px}
+.wave b{width:5px;border-radius:3px;background:currentColor;animation:wv 1s infinite ease-in-out}
+.wave b:nth-child(2){animation-delay:.15s}.wave b:nth-child(3){animation-delay:.3s}.wave b:nth-child(4){animation-delay:.45s}.wave b:nth-child(5){animation-delay:.6s}
+@keyframes wv{0%,100%{height:6px}50%{height:24px}}
+.keychip{display:inline-block;font:600 11px Inter,sans-serif;border-radius:6px;padding:3px 7px;margin:2px 3px 2px 0}
+.keychip.miss{background:#fef3f2;color:#b42318;border:1px solid #fecdca}
+.keychip.ok{background:#ecfdf3;color:#067647;border:1px solid #abefc6}
+.toggle{width:46px;height:28px;border-radius:99px;background:#d0d5dd;position:relative;flex:0 0 auto}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0003}
+.toggle.on{background:var(--green)}
+.toggle.on::after{left:21px}
+.toggle.lock{background:#98a2b3}
+.toggle.lock::after{content:"🔒";font-size:11px;display:grid;place-items:center}
+
+/* ================= Direction A: Coach Bar ================= */
+.A .hl{outline:3px solid var(--saffron);outline-offset:3px;border-radius:8px;animation:pulse 1.4s infinite;position:relative;z-index:2}
+.A .bar{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(16,24,40,.12);padding:14px 16px 26px;border-radius:22px 22px 0 0;z-index:5}
+.A .bar .who{display:flex;align-items:center;gap:8px;font:600 13px Inter,sans-serif;color:var(--teal);margin-bottom:6px}
+.A .bar .cap{font-size:21px;line-height:1.45;font-weight:600;color:var(--ink)}
+.A .bar .ctl{display:flex;align-items:center;gap:10px;margin-top:12px}
+.A .mic{width:64px;height:64px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:28px;flex:0 0 auto}
+.A .mic.live{background:var(--red);animation:pulse 1.4s infinite}
+.A .ghost{border:1px solid #d0d5dd;border-radius:12px;padding:10px 12px;font-size:15px;background:#fff}
+.A .sheet{position:absolute;inset:60px 0 0 0;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.18);padding:18px;z-index:6;overflow:auto}
+.A .dim{position:absolute;inset:0;background:rgba(16,24,40,.45);z-index:4}
+.A .sheet h2{font-size:22px;margin:0 0 4px}
+.A .rowp{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.A .rowp .t{font-size:16px;font-weight:600}
+.A .rowp .s{font-size:13px;color:var(--muted)}
+.A .stopbar{background:#fff7ed;border-top:3px solid var(--amber)}
+
+/* ================= Direction B: Saathi Card ================= */
+.B .app-wrap{height:50%;overflow:hidden;position:relative}
+.B .app-wrap::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.35);pointer-events:none}
+.B .hl{outline:4px solid var(--saffron);outline-offset:3px;border-radius:8px;position:relative;z-index:3;background:#fff;animation:pulse 1.4s infinite}
+.B .card{position:absolute;left:0;right:0;bottom:0;height:52%;background:var(--cream);border-radius:28px 28px 0 0;padding:18px 18px 28px;box-shadow:0 -10px 30px rgba(0,0,0,.15);display:flex;flex-direction:column;z-index:5}
+.B .card.full{height:auto;top:40px;border-radius:0}
+.B .who{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.B .face{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--saffron),#e8590c);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:700;flex:0 0 auto}
+.B .who .n{font-size:18px;font-weight:700}
+.B .cap{font-size:26px;line-height:1.4;font-weight:600;color:#1d1d1d;flex:1}
+.B .bigbtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.B .bb{border-radius:18px;padding:14px 6px;text-align:center;font-size:19px;font-weight:700;border:2px solid #e5dccf;background:#fff}
+.B .bb small{display:block;font-size:22px;margin-bottom:2px}
+.B .bb.yes{background:var(--green);color:#fff;border-color:var(--green)}
+.B .bb.stop{background:#fff;color:var(--red);border-color:#f3c3c3}
+.B .bb.mic{background:var(--teal);color:#fff;border-color:var(--teal)}
+.B .bb.live{background:var(--red);border-color:var(--red);color:#fff}
+.B .listrow{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:10px 12px;margin-bottom:7px;border:1px solid #efe6d8}
+.B .card.full .listrow .t{font-size:17px}.B .card.full .listrow .s{font-size:13px}.B .card.full .who{margin-bottom:6px}
+.B .listrow .t{font-size:18px;font-weight:700}
+.B .listrow .s{font-size:14px;color:#6b5f4f}
+.B .listrow .ic{font-size:26px}
+.B .listrow .sp{flex:1}
+
+/* ================= Direction C: Spotlight ================= */
+.C .hl{position:relative;z-index:3;border-radius:10px;box-shadow:0 0 0 4px var(--saffron),0 0 0 9999px rgba(10,14,25,.74);background:#fff}
+.C .bubble{position:absolute;left:16px;right:16px;background:#fff;border-radius:20px;padding:16px 18px;z-index:6;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.C .bubble::before{content:"";position:absolute;width:18px;height:18px;background:#fff;transform:rotate(45deg);left:50%;margin-left:-9px}
+.C .bubble.up::before{top:-8px}
+.C .bubble.down::before{bottom:-8px}
+.C .bubble .cap{font-size:22px;line-height:1.45;font-weight:600}
+.C .bubble .meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font:13px Inter,sans-serif;color:var(--muted)}
+.C .hand{position:absolute;font-size:48px;z-index:7;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4));animation:tap 1.2s infinite}
+@keyframes tap{50%{transform:translate(-4px,-8px) scale(.94)}}
+.C .fab{position:absolute;right:18px;bottom:30px;width:76px;height:76px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:32px;z-index:8;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.C .fab.live{background:var(--red);animation:pulse 1.4s infinite}
+.C .scrim{position:absolute;inset:0;background:rgba(10,14,25,.95);z-index:4}
+.C .center{position:absolute;inset:40px 0 0 0;z-index:6;color:#fff;display:flex;flex-direction:column;padding:28px 22px}
+.C .center h2{font-size:28px;line-height:1.35;margin:0 0 10px}
+.C .center .sub{font-size:19px;line-height:1.5;opacity:.92}
+.C .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.C .chips span{background:#ffffff1f;border:1px solid #ffffff40;color:#fff;border-radius:14px;padding:12px 16px;font-size:20px;font-weight:600}
+.C .pv{background:#ffffff12;border:1px solid #ffffff2a;border-radius:16px;padding:12px 14px;margin-bottom:10px;display:flex;align-items:center;gap:12px}
+.C .pv .t{font-size:17px;font-weight:600}
+.C .pv .s{font-size:13px;opacity:.75}
+.C .pv .sp{flex:1}
+.C .toplive{position:absolute;top:52px;left:50%;transform:translateX(-50%);z-index:9}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Saathi: 3 UI directions × 6 screens</h1>
+  <div class="seg" id="lang" role="group" aria-label="Caption language">
+    <button data-v="hi" aria-pressed="true">हिंदी</button>
+    <button data-v="mr" aria-pressed="false">मराठी</button>
+  </div>
+  <div class="seg" id="dir" role="group" aria-label="Direction">
+    <button data-v="all" aria-pressed="true">All</button>
+    <button data-v="A" aria-pressed="false">A · Coach Bar</button>
+    <button data-v="B" aria-pressed="false">B · Saathi Card</button>
+    <button data-v="C" aria-pressed="false">C · Spotlight</button>
+  </div>
+  <div class="seg" id="theme" role="group" aria-label="Page theme">
+    <button data-v="light" aria-pressed="false">Light</button>
+    <button data-v="dark" aria-pressed="false">Dark</button>
+  </div>
+</header>
+<p class="intro">Each row is one direction. Scroll sideways to see all six screens. The booking app underneath is a mock with an IRCTC-style layout. It uses no IRCTC logo, and all trains and fares are sample data. The captions are what Saathi speaks.</p>
+<main id="out"></main>
+
+<script>
+const T = {
+  hi: {
+    saathi:'साथी', micOn:'माइक चालू', micOff:'माइक बंद',
+    listen:'बोलिए, मैं सुन रही हूँ…',
+    heardPartial:'“पुणे से मुंबई कल की टिकट चाहिए…”',
+    confirm:'पुणे से मुंबई, कल 30 नवंबर। सही है?',
+    step:'डेक्कन क्वीन, सुबह 7:15 बजे। AC चेयर कार में 45 सीटें खाली हैं। हरे निशान वाले इस डिब्बे को दबाइए।',
+    stepShort:'हरे निशान वाले डिब्बे को दबाइए।',
+    yes:'हाँ', again:'फिर से', stop:'रुको', speak:'बोलें',
+    miss:'माफ़ कीजिए, मैं ठीक से सुन नहीं पाई। यात्री की उम्र कितनी है?',
+    missHint:'या नीचे से चुनिए',
+    payTitle:'यहाँ से पैसे का काम है।',
+    pay:'मैं यहाँ रुक रही हूँ। ₹285 का भुगतान आप ख़ुद, ध्यान से कीजिए।',
+    payWhy:'साथी कभी “Pay” नहीं दबाती। OTP और PIN आप ख़ुद डालिए। मैं तब नहीं सुनूँगी।',
+    payDone:'मैंने ये भरा है: पुणे → मुंबई CSMT · 30 नवंबर · 12124 डेक्कन क्वीन · CC · 1 यात्री',
+    share:'बेटे को दिखाएँ', back:'टिकट फिर से देखें',
+    privTitle:'आपकी निजता', privSub:'ये सब आप कभी भी बदल सकते हैं।',
+    p1:'मेरी आवाज़ रिकॉर्ड करें', p1s:'साथी आपकी आवाज़ कभी सेव नहीं करती।',
+    p2:'मेरी बातें (लिखी हुई) रखें', p2s:'सिर्फ़ इस बार तक। ऐप बंद करते ही मिट जाएँगी।',
+    p3:'मेरी आवाज़ कौन सुनता है', p3s:'Sarvam AI (आवाज़ ↔ शब्द) · वे 30 दिन तक रख सकते हैं · ट्रेनिंग के लिए मना किया है',
+    p4:'पासवर्ड, OTP, आधार, कार्ड नंबर', p4s:'हमेशा सुरक्षित। मैं इन्हें नहीं सुनती, आप ख़ुद टाइप करें।',
+    p0:'माइक कब सुनता है', p0s:'सिर्फ़ मेरे सवाल के बाद, या “बोलें” दबाने पर। बाकी समय बंद।',
+    p5:'भरोसेमंद व्यक्ति', p5s:'राहुल (बेटा) · भुगतान से पहले दिखाएँ',
+    del:'मेरा सारा डेटा मिटाएँ',
+    nokeyTitle:'आवाज़ की चाबी (API key) नहीं लगी है',
+    nokeySub:'कोई बात नहीं, साथी फिर भी चलेगी।',
+    nk1:'डेमो चलाएँ', nk1s:'पहले से रिकॉर्ड की गई आवाज़ के साथ पूरा सफ़र',
+    nk2:'ब्राउज़र की आवाज़ से बोलें', nk2s:'आपके ब्राउज़र की सेवा सुनेगी',
+    nk3:'टाइप करके या दबाकर', nk3s:'बिना माइक के',
+    start:'शुरू करें'
+  },
+  mr: {
+    saathi:'साथी', micOn:'माइक चालू', micOff:'माइक बंद',
+    listen:'बोला, मी ऐकत आहे…',
+    heardPartial:'“पुण्याहून मुंबईला उद्याचं तिकीट हवंय…”',
+    confirm:'पुणे ते मुंबई, उद्या ३० नोव्हेंबर. बरोबर आहे का?',
+    step:'डेक्कन क्वीन, सकाळी ७:१५. AC चेअर कारमध्ये ४५ जागा रिकाम्या आहेत. हिरव्या खुणेचा हा डबा दाबा.',
+    stepShort:'हिरव्या खुणेचा डबा दाबा.',
+    yes:'हो', again:'पुन्हा', stop:'थांबा', speak:'बोला',
+    miss:'माफ करा, मला नीट ऐकू आलं नाही. प्रवाशाचं वय किती आहे?',
+    missHint:'किंवा खालून निवडा',
+    payTitle:'इथून पुढे पैशांचं काम आहे.',
+    pay:'मी इथे थांबते. ₹२८५ चं पेमेंट तुम्ही स्वतः, सावकाश करा.',
+    payWhy:'साथी कधीही “Pay” दाबत नाही. OTP आणि PIN तुम्ही स्वतः टाका. तेव्हा मी ऐकणार नाही.',
+    payDone:'मी हे भरलं आहे: पुणे → मुंबई CSMT · ३० नोव्हेंबर · 12124 डेक्कन क्वीन · CC · १ प्रवासी',
+    share:'मुलाला दाखवा', back:'तिकीट पुन्हा पाहा',
+    privTitle:'तुमची गोपनीयता', privSub:'हे सगळं तुम्ही कधीही बदलू शकता.',
+    p1:'माझा आवाज रेकॉर्ड करा', p1s:'साथी तुमचा आवाज कधीच सेव्ह करत नाही.',
+    p2:'माझं बोलणं (लिखित) ठेवा', p2s:'फक्त या वेळेपुरतं. ॲप बंद केलं की पुसलं जाईल.',
+    p3:'माझा आवाज कोण ऐकतं', p3s:'Sarvam AI (आवाज ↔ शब्द) · ते ३० दिवस ठेवू शकतात · ट्रेनिंगसाठी नकार दिला आहे',
+    p4:'पासवर्ड, OTP, आधार, कार्ड नंबर', p4s:'नेहमी सुरक्षित. मी हे ऐकत नाही, तुम्ही स्वतः टाइप करा.',
+    p0:'माइक कधी ऐकतो', p0s:'फक्त माझ्या प्रश्नानंतर, किंवा “बोला” दाबल्यावर. बाकी वेळ बंद.',
+    p5:'विश्वासातली व्यक्ती', p5s:'राहुल (मुलगा) · पेमेंटआधी दाखवा',
+    del:'माझा सगळा डेटा पुसा',
+    nokeyTitle:'आवाजाची चावी (API key) लावलेली नाही',
+    nokeySub:'काळजी नको, साथी तरीही चालेल.',
+    nk1:'डेमो चालवा', nk1s:'आधी रेकॉर्ड केलेल्या आवाजासह पूर्ण प्रवास',
+    nk2:'ब्राउझरच्या आवाजाने बोला', nk2s:'तुमच्या ब्राउझरची सेवा ऐकेल',
+    nk3:'टाइप करून किंवा दाबून', nk3s:'माइकशिवाय',
+    start:'सुरू करा'
+  }
+};
+
+const status = () => `<div class="status"><span>9:41</span><span>● ● ▮</span></div>`;
+const appbar = (t='Rail Ticket') => `<div class="appbar"><span>☰</span><span class="glyph">🚆</span><span>${t}</span><span class="sp"></span><span style="font-size:13px;opacity:.8">DEMO</span></div>`;
+const foot = `<div class="demo-foot">Demo · Not affiliated with IRCTC · No real booking</div>`;
+
+function search(filled, hl){
+  const v = (x, s) => filled ? `<div class="v">${x}</div>` : `<div class="v ph">${s}</div>`;
+  return `${appbar()}<div class="form">
+    <div class="fld"><label>From</label>${v('PUNE JN. - PUNE (PUNE)','Station')}</div>
+    <div class="fld"><label>To</label>${v('C SHIVAJI MAH T - CSMT (MUMBAI)','Station')}</div>
+    <div class="fld"><label>DD/MM/YYYY *</label><div class="v">${filled?'30/11/2026':'29/11/2026'}</div></div>
+    <div class="fld"><label>Class</label><div class="v">All Classes</div></div>
+    <div class="fld"><label>Quota</label><div class="v">GENERAL</div></div>
+    <button class="btn-or ${hl==='search'?'hl':''}">Search Trains</button></div>${foot}`;
+}
+function results(hl){
+  return `${appbar('Trains')}<div class="res-head">PUNE → CSMT · Mon, 30 Nov · 3 trains</div>
+  <div class="train"><div class="nm">DECCAN QUEEN (12124)</div>
+    <div class="tm"><span><b>07:15</b> PUNE</span><span>3h 10m</span><span><b>10:25</b> CSMT</span></div>
+    <div class="cls"><span>Second Sitting (2S)<br><span class="av">AVAILABLE-0112</span></span>
+      <span class="${hl==='cc'?'hl':''}">AC Chair Car (CC)<br><span class="av">AVAILABLE-0045</span><br>₹285</span></div></div>
+  <div class="train"><div class="nm">INTERCITY EXP (12128)</div>
+    <div class="tm"><span><b>17:55</b> PUNE</span><span>3h 05m</span><span><b>21:00</b> CSMT</span></div>
+    <div class="cls"><span>2S<br><span class="av">AVAILABLE-0201</span></span><span>CC<br><span class="wl">WL 12</span></span></div></div>
+  <div class="train"><div class="nm">DECCAN EXPRESS (11008)</div>
+    <div class="tm"><span><b>15:15</b> PUNE</span><span>4h 25m</span><span><b>19:40</b> CSMT</span></div>
+    <div class="cls"><span>2S<br><span class="av">AVAILABLE-0088</span></span><span>CC<br><span class="wl">RAC 4</span></span></div></div>${foot}`;
+}
+function passenger(hl){
+  return `${appbar('Passenger Details')}<div class="pform"><h3>12124 · PUNE → CSMT · CC · 30 Nov</h3>
+    <div class="inp">Shanta Kulkarni</div>
+    <div class="two"><div class="inp ph ${hl==='age'?'hl':''}">Age</div><div class="inp">Female</div></div>
+    <div class="inp ph">Berth / Seat Preference</div>
+    <div class="inp">India</div>
+    <h3 style="margin-top:12px">Contact</h3><div class="inp">98XXXXXX21</div>
+    <button class="btn-or">Continue</button></div>${foot}`;
+}
+function payment(){
+  return `${appbar('Payment')}<div class="pay">
+    <div class="tot">Total fare<br><b>₹285.00</b><br><span style="color:#667085;font-size:12px">Sample fare · incl. charges</span></div>
+    <div class="opt">BHIM / UPI</div><div class="opt">Credit / Debit Card</div><div class="opt">Net Banking</div><div class="opt">Wallets</div>
+    <button class="btn-or" style="opacity:.55">Pay &amp; Book</button></div>${foot}`;
+}
+const keychips = `<span class="keychip miss">SARVAM ✕</span><span class="keychip miss">DEEPGRAM ✕</span><span class="keychip miss">CARTESIA ✕</span>`;
+
+/* ---------- Direction A: Coach Bar ---------- */
+const A = {
+  listen:(t)=>`${search(false)}<div class="bar">
+    <div class="who">● ${t.saathi} <span class="mic-pill"><i></i>${t.micOn}</span></div>
+    <div class="cap">${t.listen}</div><div class="heard" style="margin-top:6px">${t.heardPartial}</div>
+    <div class="ctl"><div class="mic live">🎙</div><div class="wave" style="color:var(--red)"><b></b><b></b><b></b><b></b><b></b></div><span style="flex:1"></span><span class="ghost">${t.stop}</span></div></div>`,
+  step:(t)=>`${results('cc')}<div class="bar">
+    <div class="who">● ${t.saathi} <span class="mic-pill off"><i></i>${t.micOff}</span></div>
+    <div class="cap">${t.step}</div>
+    <div class="ctl"><div class="mic">🎙</div><span class="ghost">🔁 ${t.again}</span><span class="ghost">✋ ${t.stop}</span></div></div>`,
+  miss:(t)=>`${passenger('age')}<div class="bar">
+    <div class="who">● ${t.saathi} <span class="mic-pill"><i></i>${t.micOn}</span></div>
+    <div class="cap">${t.miss}</div>
+    <div class="ctl" style="flex-wrap:wrap"><span class="ghost">60</span><span class="ghost">65</span><span class="ghost">70</span><span class="ghost">75</span><span class="ghost">⌨️</span><div class="mic live" style="margin-left:auto">🎙</div></div></div>`,
+  pay:(t)=>`${payment()}<div class="bar stopbar">
+    <div class="who" style="color:var(--amber)">✋ ${t.saathi} <span class="mic-pill off"><i></i>${t.micOff}</span></div>
+    <div class="cap">${t.payTitle} ${t.pay}</div>
+    <div style="font-size:14px;color:#7a4b12;margin-top:8px">${t.payWhy}</div>
+    <div class="ctl"><span class="ghost">📲 ${t.share}</span><span class="ghost">🔁 ${t.back}</span></div></div>`,
+  priv:(t)=>`${search(false)}<div class="dim"></div><div class="sheet">
+    <h2>🔒 ${t.privTitle}</h2><div class="s" style="color:var(--muted);margin-bottom:6px">${t.privSub}</div>
+    ${[['p1','lock'],['p0',''],['p2','on'],['p3',''],['p4','lock'],['p5','on']].map(([k,s])=>`<div class="rowp"><div><div class="t">${t[k]}</div><div class="s">${t[k+'s']}</div></div>${s?`<span class="toggle ${s==='lock'?'lock':'on'}"></span>`:'<span>›</span>'}</div>`).join('')}
+    <button class="btn-or" style="background:#fff;color:var(--red);border:2px solid #f3c3c3">🗑 ${t.del}</button></div>`,
+  nokey:(t)=>`${search(false)}<div class="bar">
+    <div style="margin-bottom:6px">${keychips}</div>
+    <div class="cap" style="font-size:19px">${t.nokeyTitle}</div><div class="s" style="color:var(--muted);font-size:15px">${t.nokeySub}</div>
+    <div class="ctl" style="flex-direction:column;align-items:stretch;gap:8px">
+      <span class="ghost" style="background:var(--teal);color:#fff;border-color:var(--teal)">▶ ${t.nk1}</span>
+      <span class="ghost">🎙 ${t.nk2}</span><span class="ghost">⌨️ ${t.nk3}</span></div></div>`
+};
+
+/* ---------- Direction B: Saathi Card ---------- */
+const bWho = (t, mic) => `<div class="who"><div class="face">स</div><div><div class="n">${t.saathi}</div><span class="mic-pill ${mic?'':'off'}"><i></i>${mic?t.micOn:t.micOff}</span></div></div>`;
+const B = {
+  listen:(t)=>`<div class="app-wrap">${search(false)}</div><div class="card">${bWho(t,1)}
+    <div class="cap">${t.listen}<div class="heard" style="font-size:18px;margin-top:8px">${t.heardPartial}</div></div>
+    <div class="bigbtns"><div class="bb live"><small>🎙</small>${t.speak}</div><div class="bb"><small>🔁</small>${t.again}</div><div class="bb stop"><small>✋</small>${t.stop}</div></div></div>`,
+  step:(t)=>`<div class="app-wrap">${results('cc')}</div><div class="card">${bWho(t,0)}
+    <div class="cap" style="font-size:23px">${t.step}</div>
+    <div class="bigbtns"><div class="bb mic"><small>🎙</small>${t.speak}</div><div class="bb"><small>🔁</small>${t.again}</div><div class="bb stop"><small>✋</small>${t.stop}</div></div></div>`,
+  miss:(t)=>`<div class="app-wrap">${passenger('age')}</div><div class="card">${bWho(t,1)}
+    <div class="cap" style="font-size:23px">${t.miss}<div style="font-size:16px;color:#6b5f4f;margin-top:6px">${t.missHint}</div></div>
+    <div class="bigbtns" style="grid-template-columns:repeat(4,1fr);margin-bottom:10px"><div class="bb">60</div><div class="bb">65</div><div class="bb">70</div><div class="bb">⌨️</div></div>
+    <div class="bigbtns"><div class="bb live"><small>🎙</small>${t.speak}</div><div class="bb"><small>🔁</small>${t.again}</div><div class="bb stop"><small>✋</small>${t.stop}</div></div></div>`,
+  pay:(t)=>`<div class="app-wrap">${payment()}</div><div class="card" style="height:62%;background:#fff7ed">${bWho(t,0)}
+    <div class="cap" style="font-size:24px">✋ ${t.payTitle}<br>${t.pay}</div>
+    <div style="font-size:15px;color:#7a4b12;margin:6px 0 12px">${t.payDone}</div>
+    <div class="bigbtns" style="grid-template-columns:1fr 1fr"><div class="bb yes"><small>📲</small>${t.share}</div><div class="bb"><small>🔁</small>${t.back}</div></div></div>`,
+  priv:(t)=>`<div class="card full" style="overflow:auto">
+    <div class="who"><div class="face">🔒</div><div><div class="n" style="font-size:24px">${t.privTitle}</div><div style="font-size:15px;color:#6b5f4f">${t.privSub}</div></div></div>
+    ${[['p1','🎙','lock'],['p0','👂',''],['p2','📝','on'],['p3','🏢',''],['p4','🛡','lock'],['p5','👨‍👩‍👦','on']].map(([k,ic,s])=>`<div class="listrow"><div class="ic">${ic}</div><div class="sp"><div class="t">${t[k]}</div><div class="s">${t[k+'s']}</div></div>${s?`<span class="toggle ${s==='lock'?'lock':'on'}"></span>`:''}</div>`).join('')}
+    <div class="bb stop" style="margin-top:4px">🗑 ${t.del}</div></div>`,
+  nokey:(t)=>`<div class="app-wrap">${search(false)}</div><div class="card" style="height:58%">${bWho(t,0)}
+    <div style="margin-bottom:6px">${keychips}</div>
+    <div class="cap" style="font-size:21px;flex:0">${t.nokeyTitle}<div style="font-size:16px;color:#6b5f4f;font-weight:500">${t.nokeySub}</div></div>
+    <div style="margin-top:10px">
+      <div class="listrow" style="background:var(--teal);color:#fff;border-color:var(--teal)"><div class="ic">▶</div><div class="sp"><div class="t">${t.nk1}</div><div class="s" style="color:#d8f3ef">${t.nk1s}</div></div></div>
+      <div class="listrow"><div class="ic">🎙</div><div class="sp"><div class="t">${t.nk2}</div><div class="s">${t.nk2s}</div></div></div></div></div>`
+};
+
+/* ---------- Direction C: Spotlight ---------- */
+const C = {
+  listen:(t)=>`${search(false)}<div class="scrim" style="background:rgba(10,14,25,.82)"></div><div class="toplive"><span class="mic-pill"><i></i>${t.micOn}</span></div>
+    <div class="center" style="justify-content:center;text-align:center;align-items:center">
+      <div class="wave" style="color:#fff;height:60px;transform:scale(2.2);margin-bottom:26px"><b></b><b></b><b></b><b></b><b></b></div>
+      <h2>${t.listen}</h2><div class="sub">${t.heardPartial}</div></div>
+    <div class="fab live">🎙</div>`,
+  step:(t)=>`${results('cc')}
+    <div class="bubble up" style="top:332px">
+      <div class="cap">${t.step}</div>
+      <div class="meta"><span class="mic-pill off"><i></i>${t.micOff}</span><span>🔁 ${t.again} · ✋ ${t.stop}</span></div></div>
+    <div class="hand" style="top:236px;left:270px">👆</div><div class="fab">🎙</div>`,
+  miss:(t)=>`${passenger('age')}
+    <div class="bubble up" style="top:250px"><div class="cap">${t.miss}</div>
+      <div class="chips" style="margin-top:12px">${['60','65','70','75','⌨️'].map(x=>`<span style="background:#f2f4f7;color:#1d2433;border:1px solid #d0d5dd;padding:10px 16px;border-radius:12px;font-size:20px;font-weight:600">${x}</span>`).join('')}</div>
+      <div class="meta"><span class="mic-pill"><i></i>${t.micOn}</span><span>${t.missHint}</span></div></div>
+    <div class="fab live">🎙</div>`,
+  pay:(t)=>`${payment()}<div class="scrim" style="background:rgba(60,30,0,.96)"></div>
+    <div class="center"><div style="font-size:60px">✋</div><h2>${t.payTitle}</h2><div class="sub">${t.pay}</div>
+      <div class="sub" style="font-size:15px;margin-top:12px;opacity:.8">${t.payWhy}</div>
+      <div class="pv" style="margin-top:16px"><div class="sp"><div class="s">${t.payDone}</div></div></div>
+      <div class="chips"><span>📲 ${t.share}</span><span>🔁 ${t.back}</span></div></div>`,
+  priv:(t)=>`${search(false)}<div class="scrim" style="background:#0d1424"></div>
+    <div class="center" style="overflow:auto;padding-top:20px"><h2>🔒 ${t.privTitle}</h2><div class="sub" style="font-size:15px;margin-bottom:12px">${t.privSub}</div>
+    ${[['p1','lock'],['p0',''],['p2','on'],['p3',''],['p4','lock'],['p5','on']].map(([k,s])=>`<div class="pv"><div class="sp"><div class="t">${t[k]}</div><div class="s">${t[k+'s']}</div></div>${s?`<span class="toggle ${s==='lock'?'lock':'on'}"></span>`:''}</div>`).join('')}
+    <div class="pv" style="justify-content:center;color:#ffb4ab;font-weight:700;font-size:17px">🗑 ${t.del}</div></div>`,
+  nokey:(t)=>`${search(false)}<div class="scrim"></div>
+    <div class="center"><div>${keychips}</div><h2 style="margin-top:14px">${t.nokeyTitle}</h2><div class="sub">${t.nokeySub}</div>
+      <div style="margin-top:18px">
+        <div class="pv" style="background:var(--teal);border-color:var(--teal)"><div style="font-size:26px">▶</div><div class="sp"><div class="t">${t.nk1}</div><div class="s">${t.nk1s}</div></div></div>
+        <div class="pv"><div style="font-size:24px">🎙</div><div class="sp"><div class="t">${t.nk2}</div><div class="s">${t.nk2s}</div></div></div>
+        <div class="pv"><div style="font-size:24px">⌨️</div><div class="sp"><div class="t">${t.nk3}</div><div class="s">${t.nk3s}</div></div></div></div></div>`
+};
+
+const DIRS = {
+  A:{name:'A · Coach Bar', impl:A, blurb:'App-first. The real booking screen stays fully visible. Saathi lives in a bottom bar with captions and a pulsing saffron ring on the target. It feels closest to a real overlay on a real app. The text is the smallest of the three.'},
+  B:{name:'B · Saathi Card', impl:B, blurb:'Elder-first. The bottom half is a warm card with a face, 26px captions and three huge buttons (bolein / phir se / ruko). It has the most forgiving tap targets and the least of the app visible, so the highlight sits higher on screen.'},
+  C:{name:'C · Spotlight', impl:C, blurb:'Coach-mark style. Everything except the target goes dark, a hand points at the target and a speech bubble explains it. It makes "where do I tap" unmissable and reads best on video. Full-screen states (listening, stop) feel dramatic.'}
+};
+const SCREENS = [
+  ['listen','1 · Home + listening'],['step','2 · Guided step + highlight'],['priv','3 · Privacy settings'],
+  ['pay','4 · Stop before payment'],['miss','5 · Didn’t catch that'],['nokey','6 · No-key state']
+];
+
+let lang = 'hi', dir = 'all';
+function render(){
+  const t = T[lang];
+  const list = dir==='all' ? ['A','B','C'] : [dir];
+  document.documentElement.lang = lang;
+  document.getElementById('out').innerHTML = list.map(d=>`
+    <section class="dir-head"><h2>${DIRS[d].name}</h2><p>${DIRS[d].blurb}</p></section>
+    <div class="row">${SCREENS.map(([k,label])=>`<figure><div class="phone"><div class="screen ${d}">${status()}${DIRS[d].impl[k](t)}</div></div><figcaption>${label}</figcaption></figure>`).join('')}</div>`).join('');
+}
+function seg(id, cb){
+  const el = document.getElementById(id);
+  el.addEventListener('click', e=>{
+    const b = e.target.closest('button'); if(!b) return;
+    el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', x===b));
+    cb(b.dataset.v);
+  });
+}
+seg('lang', v=>{lang=v;render();});
+seg('dir', v=>{dir=v;render();});
+seg('theme', v=>{document.documentElement.dataset.theme=v;});
+render();
+</script>
+</body>
+</html>

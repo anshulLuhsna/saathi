@@ -1,0 +1,294 @@
+{
+ "about": "User utterances voiced by Cartesia Sonic 3.6 (hi: Rohan, mr: Omkar), speed 0.7, 8 kHz PCM, then transcribed by Cartesia Ink (hi: ink-2, mr: ink-preview) on 2026-11-29. `heard` is the real STT output. The no-key parser and the LLM NLU must map every `heard` to `expect`. Synthetic speech is cleaner than real elders, so treat this as a floor, not a ceiling. Add Sarvam and Deepgram `heard` columns in block 0. Cases 21-30 (added later the same day) use speed 0.75 and cover dates, choices, English numbers, and spoken secrets that must be redacted.",
+ "cases": [
+  {
+   "lang": "hi",
+   "step": "welcome",
+   "said": "पुणे से मुंबई कल की टिकट चाहिए।",
+   "heard": "Pune से Mumbai कल की ticket चाहिए।",
+   "expect": {
+    "from": "PUNE",
+    "to": "CSMT",
+    "date": "+1"
+   }
+  },
+  {
+   "lang": "hi",
+   "step": "welcome",
+   "said": "Pune se Mumbai kal ki ticket chahiye.",
+   "heard": "पुणे से मुंबई कल की ticket चाहिए।",
+   "expect": {
+    "from": "PUNE",
+    "to": "CSMT",
+    "date": "+1"
+   }
+  },
+  {
+   "lang": "hi",
+   "step": "welcome",
+   "said": "मुझे परसों बंबई जाना है, पुणे से।",
+   "heard": "मुझे परसों बम्बई जाना है, पुणे से।",
+   "expect": {
+    "from": "PUNE",
+    "to": "CSMT",
+    "date": "+2"
+   }
+  },
+  {
+   "lang": "hi",
+   "step": "welcome",
+   "said": "पुणे से मुंबई… कल की… टिकट चाहिए",
+   "heard": "पूना से मुंबई। कल की ticket चाहिए।",
+   "expect": {
+    "from": "PUNE",
+    "to": "CSMT",
+    "date": "+1"
+   }
+  },
+  {
+   "lang": "hi",
+   "step": "trip_confirm",
+   "said": "हाँ, सही है।",
+   "heard": "हाँ, सही है।",
+   "expect": {
+    "answer": "yes"
+   }
+  },
+  {
+   "lang": "hi",
+   "step": "trip_confirm",
+   "said": "नहीं, तारीख गलत है।",
+   "heard": "नहीं, तारीख गलत है।",
+   "expect": {
+    "answer": "no",
+    "fix": "date"
+   }
+  },
+  {
+   "lang": "hi",
+   "step": "trip_confirm",
+   "said": "हाँ",
+   "heard": "Huh.",
+   "expect": {
+    "answer": "yes"
+   }
+  },
+  {
+   "lang": "hi",
+   "step": "seat",
+   "said": "AC",
+   "heard": "",
+   "expect": {
+    "answer": "unknown",
+    "then": "show_chips"
+   }
+  },
+  {
+   "lang": "hi",
+   "step": "any",
+   "said": "फिर से बोलो।",
+   "heard": "फिर से बोलो।",
+   "expect": {
+    "intent": "repeat"
+   }
+  },
+  {
+   "lang": "hi",
+   "step": "any",
+   "said": "धीरे बोलो।",
+   "heard": "धीरे बोलो।",
+   "expect": {
+    "intent": "slower"
+   }
+  },
+  {
+   "lang": "hi",
+   "step": "age",
+   "said": "सड़सठ साल।",
+   "heard": "सड़सठ साल।",
+   "expect": {
+    "age": 67
+   }
+  },
+  {
+   "lang": "mr",
+   "step": "welcome",
+   "said": "पुण्याहून मुंबईला उद्याचं तिकीट हवंय.",
+   "heard": "पुण्याहून मुंबईला उद्याचं तिकीट हवंय",
+   "expect": {
+    "from": "PUNE",
+    "to": "CSMT",
+    "date": "+1"
+   }
+  },
+  {
+   "lang": "mr",
+   "step": "welcome",
+   "said": "उद्याचं तिकीट पाहिजे, पुण्याहून मुंबईला.",
+   "heard": "उद्याच तिकीट पाहिजे पुण्याहून मुंबईला",
+   "expect": {
+    "from": "PUNE",
+    "to": "CSMT",
+    "date": "+1"
+   }
+  },
+  {
+   "lang": "mr",
+   "step": "trip_confirm",
+   "said": "हो, बरोबर आहे.",
+   "heard": "हो बरोबर आहे",
+   "expect": {
+    "answer": "yes"
+   }
+  },
+  {
+   "lang": "mr",
+   "step": "trip_confirm",
+   "said": "नाही, तारीख चुकली.",
+   "heard": "नाही तारिक चुकली",
+   "expect": {
+    "answer": "no",
+    "fix": "date"
+   }
+  },
+  {
+   "lang": "mr",
+   "step": "any",
+   "said": "पुन्हा सांगा.",
+   "heard": "पुन्हा सांग",
+   "expect": {
+    "intent": "repeat"
+   }
+  },
+  {
+   "lang": "mr",
+   "step": "any",
+   "said": "हळू बोला.",
+   "heard": "हड़ू बोला",
+   "expect": {
+    "intent": "slower"
+   }
+  },
+  {
+   "lang": "mr",
+   "step": "age",
+   "said": "सदुसष्ट वर्षं.",
+   "heard": "67 વર્ષ",
+   "expect": {
+    "age": 67
+   }
+  },
+  {
+   "lang": "mr",
+   "step": "seat",
+   "said": "खिडकीजवळची जागा हवी.",
+   "heard": "खिडकी जवळची जागा हवी",
+   "expect": {
+    "answer": "window"
+   }
+  },
+  {
+   "lang": "mr",
+   "step": "any",
+   "said": "थांबा.",
+   "heard": "Thumba.",
+   "expect": {
+    "intent": "stop"
+   }
+  },
+  {
+   "lang": "hi",
+   "step": "welcome",
+   "said": "मुझे तीन दिसंबर को पुणे से मुंबई जाना है।",
+   "heard": "मुझे तीन दिसंबर को पूना से मुंबई जाना है।",
+   "expect": {
+    "from": "PUNE",
+    "to": "CSMT",
+    "date": "12-03"
+   }
+  },
+  {
+   "lang": "hi",
+   "step": "results_pick",
+   "said": "नहीं, दूसरी गाड़ी दिखाओ।",
+   "heard": "नहीं, दूसरी गाड़ी दिखाओ।",
+   "expect": {
+    "answer": "next"
+   }
+  },
+  {
+   "lang": "hi",
+   "step": "results_pick",
+   "said": "सबसे सस्ती वाली ले लो।",
+   "heard": "सबसे सस्ती वाली ले लो।",
+   "expect": {
+    "answer": "cheaper"
+   }
+  },
+  {
+   "lang": "hi",
+   "step": "age",
+   "said": "Sixty seven.",
+   "heard": "Sixty-seven.",
+   "expect": {
+    "age": 67
+   }
+  },
+  {
+   "lang": "hi",
+   "step": "any",
+   "said": "मेरा OTP है चार पाँच आठ दो।",
+   "heard": "मेरा otp है चार, पाँच, आठ, दो।",
+   "expect": {
+    "redact": true
+   }
+  },
+  {
+   "lang": "hi",
+   "step": "any",
+   "said": "आधार नंबर है, एक दो तीन चार, पाँच छह सात आठ, नौ शून्य एक दो।",
+   "heard": "आधार नंबर है एक, दो, तीन, चार, पाँच, छह, सात, आठ, नौ, शून्य, एक, दो।",
+   "expect": {
+    "redact": true
+   }
+  },
+  {
+   "lang": "hi",
+   "step": "seat",
+   "said": "Haan ji, window seat chahiye.",
+   "heard": "हाँ जी, window seat चाहिए।",
+   "expect": {
+    "answer": "window"
+   }
+  },
+  {
+   "lang": "mr",
+   "step": "results_pick",
+   "said": "दुसरी गाडी दाखवा.",
+   "heard": "ਦੂਸਰੀ ਗਾੜੀ ਦਾਖਵਾ",
+   "expect": {
+    "answer": "next"
+   }
+  },
+  {
+   "lang": "mr",
+   "step": "any",
+   "said": "माझा OTP आहे सात एक नऊ तीन.",
+   "heard": "माझं ओटीपी आहे सात एक नऊ तीन.",
+   "expect": {
+    "redact": true
+   }
+  },
+  {
+   "lang": "mr",
+   "step": "welcome",
+   "said": "परवा पुण्याहून दादरला जायचंय.",
+   "heard": "परवा पुण्याहून दादरला जायचंय",
+   "expect": {
+    "from": "PUNE",
+    "to": "DR",
+    "date": "+2"
+   }
+  }
+ ]
+}

@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saathi Click-through</title>
+<style>
+:root{--navy:#1f3a72;--orange:#f07c2e;--ink:#1d2433;--muted:#667085;--line:#e4e7ec;--green:#178a4c;--amber:#b45309;--red:#c62828;--saffron:#ff9933;--cream:#fff8ef;--teal:#0f766e;--page:#eef1f6;--page-ink:#141824}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#11141b;--page-ink:#e8ebf2}}
+:root[data-theme="dark"]{--page:#11141b;--page-ink:#e8ebf2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--page-ink);font-family:"Noto Sans Devanagari",Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:16px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;max-width:390px;width:100%}
+.bar button{font:inherit;font-size:14px;padding:7px 11px;border-radius:9px;border:1px solid #98a2b3;background:#fff;color:#141824;cursor:pointer}
+.bar button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.bar .step{font:12px Inter,sans-serif;opacity:.75;margin-left:auto}
+.phone{width:390px;height:844px;max-width:100%;border-radius:44px;background:#000;padding:10px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.screen{width:100%;height:100%;border-radius:36px;overflow:hidden;position:relative;background:#fff;color:var(--ink)}
+.status{height:36px;display:flex;justify-content:space-between;align-items:center;padding:0 24px;font:600 13px Inter,sans-serif;color:#fff;background:var(--navy)}
+.app{position:absolute;top:36px;left:0;right:0;height:calc(50% - 18px);overflow:hidden;scroll-behavior:smooth}
+.appbar{background:var(--navy);color:#fff;height:48px;display:flex;align-items:center;gap:10px;padding:0 14px;font:600 16px Inter,sans-serif}
+.appbar .sp{flex:1}
+.form{padding:10px 16px}
+.fld{border-bottom:1px solid var(--line);padding:8px 2px 6px}
+.fld label{display:block;font:11px Inter,sans-serif;color:var(--muted)}
+.fld .v{font:600 15px Inter,sans-serif;min-height:21px}
+.fld .v.ph{color:#667085;font-weight:500}
+.btn-or{display:block;width:100%;margin-top:10px;background:var(--orange);color:#fff;border:0;border-radius:6px;padding:12px;font:600 15px Inter,sans-serif;cursor:pointer}
+.res-head{background:#f3f5f9;padding:8px 14px;font:600 12px Inter,sans-serif;color:var(--navy)}
+.train{margin:8px 12px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-family:Inter,sans-serif;background:#fff}
+.train .nm{font-weight:700;font-size:13px;color:var(--navy)}
+.train .tm{display:flex;justify-content:space-between;font-size:12px;margin:4px 0}
+.train .tm b{font-size:15px}
+.cls{display:flex;gap:6px}
+.cls span{border:1px solid var(--line);border-radius:6px;padding:4px 6px;font-size:11px;line-height:1.25;min-width:84px;background:#fff}
+.ok{color:var(--green);font-weight:700}.wl{color:var(--amber);font-weight:700}
+.pf{padding:10px 14px;font-family:Inter,sans-serif}
+.pf h3{font-size:13px;margin:2px 0 6px;color:var(--navy)}
+.inp{border:1px solid #cfd4dc;border-radius:6px;padding:9px 11px;margin-bottom:7px;font-size:14px;background:#fff;min-height:38px}
+.inp.ph{color:#667085}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.foot{position:absolute;left:0;right:0;bottom:0;font:9px Inter,sans-serif;color:#98a2b3;text-align:center;padding:3px;background:#fff}
+.hl{position:relative;z-index:3;border-radius:8px;box-shadow:0 0 0 4px var(--saffron),0 0 0 999px rgba(10,14,25,.55);animation:pulse 1.4s infinite;background:#fff;cursor:pointer}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,153,51,.6),0 0 0 999px rgba(10,14,25,.55)}}
+.card{position:absolute;left:0;right:0;bottom:0;height:50%;background:var(--cream);border-radius:26px 26px 0 0;padding:16px 16px 22px;box-shadow:0 -10px 30px rgba(0,0,0,.15);display:flex;flex-direction:column;z-index:5;transition:height .35s}
+.card.full{height:calc(100% - 36px);background:#fff7ed}
+.who{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.face{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--saffron),#e8590c);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:700}
+.face.talk{animation:talk .5s infinite alternate}
+@keyframes talk{to{transform:scale(1.08)}}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600;color:#fff;background:#475467}
+.pill i{width:7px;height:7px;border-radius:50%;background:#fff;opacity:.6}
+.pill.on{background:var(--red)}.pill.on i{opacity:1;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.cap{font-size:22px;line-height:1.42;font-weight:600;flex:1;overflow:auto}
+.heard{font-size:16px;color:#475467;font-style:italic;margin-top:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.chips button{font:inherit;font-size:19px;font-weight:700;border:2px solid #e5dccf;background:#fff;border-radius:14px;padding:8px 14px;cursor:pointer}
+.big{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.bb{font:inherit;border-radius:16px;padding:11px 4px;text-align:center;font-size:17px;font-weight:700;border:2px solid #e5dccf;background:#fff;cursor:pointer}
+.bb small{display:block;font-size:20px}
+.bb.mic{background:var(--teal);color:#fff;border-color:var(--teal)}
+.bb.mic.live{background:var(--red);border-color:var(--red)}
+.bb.mic:disabled{opacity:.45;cursor:not-allowed}
+.bb.stop{color:var(--red);border-color:#f3c3c3}
+.start{position:absolute;inset:36px 0 0 0;z-index:9;background:var(--navy);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px}
+.start[hidden]{display:none}
+.start .face{width:96px;height:96px;font-size:46px}
+.start button{font:inherit;font-size:24px;font-weight:700;padding:14px 34px;border-radius:18px;border:0;background:var(--saffron);color:#1d1d1d;cursor:pointer}
+.dir-a .app,.dir-c .app{height:calc(100% - 36px)}
+.dir-a .card{height:auto;background:#fff;border-radius:22px 22px 0 0;padding:12px 14px 18px;box-shadow:0 -8px 24px rgba(16,24,40,.14)}
+.dir-a .cap,.dir-c .cap{font-size:19px;flex:none;max-height:180px}
+.dir-a .face,.dir-c .face{width:32px;height:32px;font-size:16px}
+.dir-a .bb,.dir-c .bb{font-size:17px;padding:7px 2px;border-radius:12px}
+.dir-a .bb small,.dir-c .bb small{font-size:16px}
+.dir-a .hl{box-shadow:0 0 0 4px var(--saffron);animation:pulseA 1.4s infinite}
+@keyframes pulseA{50%{box-shadow:0 0 0 9px rgba(255,153,51,.45)}}
+.dir-c .card{height:auto;left:12px;right:12px;bottom:14px;border-radius:20px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.dir-c .hl{box-shadow:0 0 0 4px var(--saffron),0 0 0 999px rgba(10,14,25,.78);animation:none}
+.dir-a .card.full,.dir-c .card.full{top:36px;height:auto;left:0;right:0;bottom:0;border-radius:0;background:#fff7ed}
+.screen{container-type:size}
+@container (max-height:600px){.card{height:56%}.app{height:calc(44% - 18px)}.cap{font-size:20px}}
+.note{max-width:390px;font-size:13px;opacity:.8;margin-top:12px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="bar">
+  <button data-l="hi" aria-pressed="true">हिंदी</button>
+  <button data-l="mr" aria-pressed="false">मराठी</button>
+  <button data-d="bc" aria-pressed="true">B+C</button>
+  <button data-d="a" aria-pressed="false">A</button>
+  <button data-d="c" aria-pressed="false">C</button>
+  <button id="auto">▶ Auto demo</button>
+  <button id="reset">↺</button>
+  <span class="step" id="stepno"></span>
+</div>
+<div class="phone"><div class="screen dir-bc" id="screen">
+  <div class="status"><span>9:41</span><span>● ● ▮</span></div>
+  <div class="app" id="app"></div>
+  <div class="card" id="card"></div>
+  <div class="start" id="start"><div class="face">स</div><div style="font-size:26px;font-weight:700" id="st-title"></div><button id="go"></button><div style="font-size:13px;opacity:.75">Demo · Not affiliated with IRCTC</div></div>
+</div></div>
+<p class="note">Throwaway design prototype. Tap the glowing target when Saathi asks you to tap. Press बोलें to play the sample answer a user would say. The age step mishears once on purpose. Audio comes from audio/ (Cartesia, speed 0.85). Open it over http, or directly in Chrome, so the clips load.</p>
+
+<script>
+const S = {
+  hi:{start:'साथी', go:'शुरू करें', speak:'बोलें', again:'फिर से', stop:'रुको', micOn:'माइक चालू', micOff:'माइक बंद', heard:'आपने कहा', done:'हो गया'},
+  mr:{start:'साथी', go:'सुरू करा', speak:'बोला', again:'पुन्हा', stop:'थांबा', micOn:'माइक चालू', micOff:'माइक बंद', heard:'तुम्ही म्हणालात', done:'झालं'}
+};
+const D = {from:'PUNE JN. - PUNE (PUNE)', to:'C SHIVAJI MAH T - CSMT (MUMBAI)', date:'30/11/2026', name:'Shanta Kulkarni', age:'67', gender:'Female', pref:'Window (requested)', ins:'Yes'};
+
+const STEPS = [
+  {id:'welcome', screen:'search', clips:['01_welcome'], kind:'say',
+   cap:{hi:'नमस्ते! मैं साथी हूँ। आपको कहाँ जाना है? ऐसे बोलिए: "पुणे से मुंबई, कल।"', mr:'नमस्कार! मी साथी. तुम्हाला कुठे जायचंय? असं सांगा: "पुणे ते मुंबई, उद्या."'},
+   user:{hi:'पुणे से मुंबई कल की टिकट चाहिए', mr:'पुण्याहून मुंबईला उद्याचं तिकीट हवंय'}, set:['from','to','date']},
+  {id:'trip_confirm', screen:'search', target:'route', clips:['02_trip_confirm'], kind:'say',
+   cap:{hi:'पुणे से मुंबई, कल 30 नवंबर। सही है?', mr:'पुणे ते मुंबई, उद्या ३० नोव्हेंबर. बरोबर आहे का?'},
+   user:{hi:'हाँ, सही है', mr:'हो, बरोबर'}},
+  {id:'search', screen:'search', target:'btn-search', clips:['03_search'], kind:'tap',
+   cap:{hi:'अब नीचे नारंगी "Search Trains" बटन दबाइए।', mr:'आता खालचं नारंगी "Search Trains" बटण दाबा.'}},
+  {id:'results_count', screen:'results', clips:['04a_results_count'], kind:'auto',
+   cap:{hi:'तीन गाड़ियाँ मिलीं।', mr:'तीन गाड्या मिळाल्या.'}},
+  {id:'results_pick', screen:'results', target:'t1', clips:['04b_results_pick'], kind:'say',
+   cap:{hi:'सबसे पहली डेक्कन क्वीन है। सुबह 7:15 बजे चलती है। AC चेयर कार में सीट खाली है। यही लें?', mr:'पहिली डेक्कन क्वीन आहे. सकाळी ७:१५ ला सुटते. AC चेअर कारमध्ये जागा आहे. हीच घ्यायची का?'},
+   user:{hi:'हाँ, यही', mr:'हो, हीच'}},
+  {id:'pick_class', screen:'results', target:'cc', clips:['05_pick_class'], kind:'tap',
+   cap:{hi:'ठीक है। हरे निशान वाले इस डिब्बे को दबाइए।', mr:'ठीक आहे. हिरव्या खुणेचा हा डबा दाबा.'}},
+  {id:'login', screen:'login', target:'done', clips:['06_login'], kind:'tap', sensitive:true,
+   cap:{hi:'यूज़रनेम और पासवर्ड आप ख़ुद टाइप कीजिए। तब तक मैं माइक बंद रख रही हूँ। हो जाए तो "हो गया" दबाइए।', mr:'युजरनेम आणि पासवर्ड तुम्ही स्वतः टाइप करा. तोपर्यंत मी माइक बंद ठेवते. झालं की "झालं" दाबा.'}},
+  {id:'name', screen:'passenger', target:'name', clips:['07_name'], kind:'say',
+   cap:{hi:'यात्री का पूरा नाम बताइए।', mr:'प्रवाशाचं पूर्ण नाव सांगा.'},
+   user:{hi:'शांता कुलकर्णी', mr:'शांता कुलकर्णी'}, set:['name']},
+  {id:'name_confirm', screen:'passenger', target:'name', clips:['07b_name_confirm'], kind:'say',
+   cap:{hi:'मैंने लिखा: शांता कुलकर्णी। सही है?', mr:'मी लिहिलं: शांता कुलकर्णी. बरोबर आहे का?'},
+   user:{hi:'हाँ जी', mr:'हो'}},
+  {id:'age', screen:'passenger', target:'age', clips:['08_age'], kind:'say', mishear:true,
+   cap:{hi:'उम्र कितनी है?', mr:'वय किती आहे?'},
+   user:{hi:'सड़सठ', mr:'सदुसष्ट'}, set:['age'], chips:['60','65','67','70']},
+  {id:'gender', screen:'passenger', target:'gender', clips:['09_gender'], kind:'say',
+   cap:{hi:'यात्री महिला हैं या पुरुष?', mr:'प्रवासी महिला आहेत की पुरुष?'},
+   user:{hi:'महिला', mr:'महिला'}, set:['gender']},
+  {id:'seat', screen:'passenger', target:'pref', clips:['10_seat'], kind:'say',
+   cap:{hi:'खिड़की वाली सीट चाहिए?', mr:'खिडकीजवळची जागा हवी का?'},
+   user:{hi:'हाँ, खिड़की', mr:'हो, खिडकी'}, set:['pref']},
+  {id:'seat_note', screen:'passenger', target:'pref', clips:['10b_seat_note'], kind:'say',
+   cap:{hi:'खिड़की वाली सीट माँग लेंगे, पर ये पक्का नहीं होता। ठीक है?', mr:'खिडकीजवळची जागा मागू, पण ती नक्की मिळेलच असं नाही. चालेल?'},
+   user:{hi:'हाँ, ठीक है', mr:'हो, चालेल'}},
+  {id:'insurance', screen:'passenger', target:'ins', clips:['11_insurance'], kind:'say',
+   cap:{hi:'यात्रा बीमा 45 पैसे का है। लेना है?', mr:'प्रवास विमा ४५ पैशांचा आहे. घ्यायचा का?'},
+   user:{hi:'हाँ', mr:'हो'}, set:['ins']},
+  {id:'confirm_only', screen:'passenger', target:'confirm', clips:['11b_confirm_only'], kind:'say',
+   cap:{hi:'एक सवाल और। अगर पक्की सीट न मिले, तो टिकट बुक ही न करें?', mr:'अजून एक प्रश्न. पक्की जागा मिळाली नाही, तर तिकीट बुकच करू नये का?'},
+   user:{hi:'हाँ, पक्की ही चाहिए', mr:'हो, पक्कीच हवी'}, set:['confirm']},
+  {id:'continue', screen:'passenger', target:'continue', clips:['12_continue'], kind:'tap',
+   cap:{hi:'सब भर गया। अब "Continue" दबाइए।', mr:'सगळं भरलं. आता "Continue" दाबा.'}},
+  {id:'review', screen:'review', target:'summary', clips:['13a_review_trip','13b_review_pax'], kind:'say',
+   cap:{hi:'एक बार सुन लीजिए। पुणे से मुंबई, 30 नवंबर, डेक्कन क्वीन, AC चेयर कार, शांता कुलकर्णी, उम्र 67। किराया ₹285। सब सही है?', mr:'एकदा ऐका. पुणे ते मुंबई, ३० नोव्हेंबर, डेक्कन क्वीन, AC चेअर कार, शांता कुलकर्णी, वय ६७. भाडं ₹२८५. सगळं बरोबर आहे का?'},
+   user:{hi:'हाँ, सब सही है', mr:'हो, सगळं बरोबर'}},
+  {id:'captcha', screen:'review', target:'cont2', clips:['14_captcha'], kind:'tap', sensitive:true,
+   cap:{hi:'तस्वीर में लिखे अक्षर आप ख़ुद भरिए। फिर "Continue" दबाइए।', mr:'चित्रातली अक्षरं तुम्ही स्वतः भरा. मग "Continue" दाबा.'}},
+  {id:'payment', screen:'payment', clips:['15a_payment_stop','15b_payment_otp'], kind:'stop', sensitive:true,
+   cap:{hi:'✋ यहाँ से पैसे का काम है। मैं यहाँ रुक रही हूँ। भुगतान आप ख़ुद, ध्यान से कीजिए।<br><br>OTP या PIN किसी को मत बताइए, मुझे भी नहीं। चाहें तो पहले बेटे को दिखा दीजिए।', mr:'✋ इथून पुढे पैशांचं काम आहे. मी इथे थांबते. पेमेंट तुम्ही स्वतः, सावकाश करा.<br><br>OTP किंवा PIN कुणालाही सांगू नका, मलाही नाही. हवं तर आधी मुलाला दाखवा.'}}
+];
+const MISS = {clips:['r1_miss_age'], cap:{hi:'माफ़ कीजिए, मैं ठीक से सुन नहीं पाई। उम्र कितनी है?', mr:'माफ करा, मला नीट ऐकू आलं नाही. वय किती आहे?'}};
+const STOPPED = {clips:['r3_stopped'], cap:{hi:'ठीक है, मैं रुकी हूँ। जब चाहें माइक दबाइए।', mr:'ठीक आहे, मी थांबले. हवं तेव्हा माइक दाबा.'}};
+
+let lang='hi', i=0, filled={}, missed=false, player=null, autoMode=false, heard='', capOverride=null;
+
+function v(k, ph){ return filled[k] ? `<div class="v">${D[k]}</div>` : `<div class="v ph">${ph}</div>`; }
+function inp(k, ph){ return `<div class="inp ${filled[k]?'':'ph'}" data-t="${k}">${filled[k]?D[k]:ph}</div>`; }
+const SCREENS = {
+  search:()=>`<div class="appbar">☰ 🚆 Rail Ticket<span class="sp"></span><small>DEMO</small></div><div class="form">
+    <div data-t="route"><div class="fld"><label>From</label>${v('from','Station')}</div><div class="fld"><label>To</label>${v('to','Station')}</div>
+    <div class="fld"><label>DD/MM/YYYY *</label><div class="v">${filled.date?D.date:'29/11/2026'}</div></div></div>
+    <div class="fld"><label>Class</label><div class="v">All Classes</div></div><div class="fld"><label>Quota</label><div class="v">GENERAL</div></div>
+    <button class="btn-or" data-t="btn-search">Search Trains</button></div>`,
+  results:()=>`<div class="appbar">← Trains<span class="sp"></span><small>DEMO</small></div><div class="res-head">PUNE → CSMT · Mon, 30 Nov · 3 trains</div>
+    <div class="train" data-t="t1"><div class="nm">DECCAN QUEEN (12124)</div><div class="tm"><span><b>07:15</b> PUNE</span><span>3h 10m</span><span><b>10:25</b> CSMT</span></div>
+      <div class="cls"><span>2S<br><span class="ok">AVAILABLE-0112</span></span><span data-t="cc">AC Chair Car (CC)<br><span class="ok">AVAILABLE-0045</span><br>₹285</span></div></div>
+    <div class="train"><div class="nm">INTERCITY EXP (12128)</div><div class="tm"><span><b>17:55</b> PUNE</span><span>3h 05m</span><span><b>21:00</b> CSMT</span></div><div class="cls"><span>2S<br><span class="ok">AVAILABLE-0201</span></span><span>CC<br><span class="wl">WL 12</span></span></div></div>`,
+  login:()=>`<div class="appbar">← Login<span class="sp"></span><small>DEMO</small></div><div class="pf"><h3>Sign in to continue</h3>
+    <div class="inp ph">User Name</div><div class="inp ph">Password 🔒</div><div class="inp ph">Captcha</div>
+    <button class="btn-or" data-t="done">${S[lang].done} ✓</button></div>`,
+  passenger:()=>`<div class="appbar">← Passenger Details<span class="sp"></span><small>DEMO</small></div><div class="pf"><h3>12124 · PUNE → CSMT · CC · 30 Nov</h3>
+    ${inp('name','Name')}<div class="two">${inp('age','Age')}${inp('gender','Gender')}</div>${inp('pref','Seat Preference')}
+    ${inp('ins','Travel Insurance (₹0.45)')}<div class="inp" data-t="confirm" style="font-size:13px">${filled.confirm?'☑':'☐'} Book only if confirmed berths are allotted</div><button class="btn-or" data-t="continue">Continue</button></div>`,
+  review:()=>`<div class="appbar">← Review Journey<span class="sp"></span><small>DEMO</small></div><div class="pf">
+    <div class="inp" data-t="summary" style="line-height:1.5">12124 DECCAN QUEEN · CC<br>PUNE 07:15 → CSMT 10:25 · 30 Nov<br>Shanta Kulkarni · 67 · F · Window<br><b>Total ₹285.45</b></div>
+    <div class="inp ph">Enter Captcha 🔒</div><button class="btn-or" data-t="cont2">Continue</button></div>`,
+  payment:()=>`<div class="appbar">← Payment<span class="sp"></span><small>DEMO</small></div><div class="pf">
+    <div class="inp"><b>₹285.45</b></div><div class="inp">BHIM / UPI</div><div class="inp">Cards</div><div class="inp">Net Banking</div></div>`
+};
+
+function stepNow(){ return STEPS[i]; }
+function render(talking){
+  const st = stepNow(), s = S[lang];
+  const app = document.getElementById('app');
+  app.innerHTML = SCREENS[st.screen]() + '<div class="foot">Demo · Not affiliated with IRCTC · No real booking</div>';
+  const tgt = st.target && !(st.kind==='stop') ? app.querySelector(`[data-t="${st.target}"]`) : null;
+  app.insertAdjacentHTML('beforeend',`<div style="height:${app.clientHeight}px"></div>`);
+  if (tgt){ tgt.classList.add('hl');
+    if (st.kind==='tap') tgt.addEventListener('click', ()=>{ advance(); }); } else app.scrollTop = 0;
+  const listening = !st.sensitive && st.kind==='say';
+  const cap = capOverride ? capOverride[lang] : st.cap[lang];
+  const chips = (st.chips && missed) ? `<div class="chips">${st.chips.map(c=>`<button data-chip="${c}">${c}</button>`).join('')}<button data-chip="kb">⌨️</button></div>` : '';
+  const card = document.getElementById('card');
+  card.className = 'card' + (st.kind==='stop' ? ' full' : '');
+  card.innerHTML = `<div class="who"><div class="face ${talking?'talk':''}">स</div><div><div style="font-weight:700">${s.start}</div>
+      <span class="pill ${listening && !talking ? 'on':''}"><i></i>${listening && !talking ? s.micOn : s.micOff}</span></div></div>
+    <div class="cap">${cap}${heard?`<div class="heard">${s.heard}: “${heard}”</div>`:''}</div>${chips}
+    ${st.kind==='stop' ? `<div class="big" style="grid-template-columns:1fr 1fr"><button class="bb" style="background:var(--green);color:#fff;border-color:var(--green)">📲 ${lang==='hi'?'बेटे को दिखाएँ':'मुलाला दाखवा'}</button><button class="bb" data-act="again"><small>🔁</small>${s.again}</button></div>`
+    : `<div class="big"><button class="bb mic ${listening&&!talking?'live':''}" data-act="speak" ${st.kind!=='say'?'disabled':''}><small>🎙</small>${s.speak}</button>
+       <button class="bb" data-act="again"><small>🔁</small>${s.again}</button><button class="bb stop" data-act="stop"><small>✋</small>${s.stop}</button></div>`}`;
+  document.getElementById('stepno').textContent = `${i+1}/${STEPS.length} · ${st.id}`;
+  if (tgt){ const visH = Math.min(app.clientHeight, card.getBoundingClientRect().top - app.getBoundingClientRect().top);
+    app.scrollTop = Math.max(0, tgt.offsetTop - Math.max(8, (visH - tgt.offsetHeight)/2)); }
+}
+
+function play(clips, after){
+  if (player){ player.onended=null; player.pause(); }
+  let k=0; render(true);
+  const next=()=>{ if(k>=clips.length){ player=null; render(false); after&&after(); return; }
+    player = new Audio(`audio/${lang}/${clips[k++]}.mp3`);
+    player.onended = ()=>setTimeout(next, 350); player.onerror = ()=>{ player=null; render(false); after&&after(); };
+    player.play().catch(()=>{ player=null; render(false); after&&after(); }); };
+  next();
+}
+function enter(){ heard=''; capOverride=null; missed=false; const st=stepNow();
+  play(st.clips, ()=>{ if(st.kind==='auto') setTimeout(advance, 400); else if(autoMode) setTimeout(autoAct, 900); }); }
+function advance(){ if(i < STEPS.length-1){ i++; enter(); } }
+function speak(){
+  const st = stepNow(); if (st.kind!=='say') return;
+  if (st.mishear && !missed){ missed=true; heard='…'; capOverride=MISS.cap; play(MISS.clips, ()=>{ if(autoMode) setTimeout(autoAct, 900); }); return; }
+  heard = st.user[lang]; (st.set||[]).forEach(k=>filled[k]=true); render(false);
+  setTimeout(advance, 1100);
+}
+function autoAct(){ const st=stepNow(); if(!autoMode) return;
+  if (st.kind==='say') speak(); else if (st.kind==='tap') advance(); }
+
+document.getElementById('card').addEventListener('click', e=>{
+  const b = e.target.closest('[data-act],[data-chip]'); if(!b) return;
+  if (b.dataset.chip){ if(b.dataset.chip==='67'){ heard='67'; filled.age=true; render(false); setTimeout(advance,700);} return; }
+  const a = b.dataset.act;
+  if (a==='speak') speak();
+  if (a==='again'){ const st=stepNow(); play(capOverride===MISS.cap?MISS.clips:st.clips); }
+  if (a==='stop'){ autoMode=false; capOverride=STOPPED.cap; play(STOPPED.clips); }
+});
+document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click', ()=>{
+  lang=b.dataset.l; document.documentElement.lang=lang;
+  document.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-pressed', x===b));
+  document.getElementById('st-title').textContent=S[lang].start; document.getElementById('go').textContent=S[lang].go;
+  if (document.getElementById('start').hidden) enter(); else render(false);
+}));
+document.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click', ()=>{
+  document.querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed', x===b));
+  document.getElementById('screen').className = 'screen dir-' + b.dataset.d; render(!!player);
+}));
+function begin(){ document.getElementById('start').hidden=true; enter(); }
+document.getElementById('go').addEventListener('click', ()=>{ autoMode=false; begin(); });
+document.getElementById('auto').addEventListener('click', ()=>{ autoMode=true; if(document.getElementById('start').hidden) autoAct(); else begin(); });
+document.getElementById('reset').addEventListener('click', ()=>{ if(player){player.onended=null;player.pause();} autoMode=false; i=0; filled={}; heard=''; capOverride=null; missed=false; document.getElementById('start').hidden=false; render(false); });
+document.getElementById('st-title').textContent=S[lang].start; document.getElementById('go').textContent=S[lang].go;
+render(false);
+(()=>{ const q=new URLSearchParams(location.search); if(!q.has('step')) return;
+  const L=q.get('lang')||'hi'; document.querySelector(`[data-l="${L}"]`).click();
+  const d=q.get('dir'); if(d) document.querySelector(`[data-d="${d}"]`).click();
+  const id=q.get('step'); const k=STEPS.findIndex(s=>s.id===id); if(k<0) return;
+  STEPS.slice(0,k+1).forEach(s=>(s.set||[]).forEach(f=>filled[f]=true)); if(id==='age'){ delete filled.age; missed=q.has('miss'); if(missed){ capOverride=MISS.cap; heard='…'; } }
+  i=k; document.getElementById('start').hidden=true; render(false); document.body.style.padding='0';document.body.style.alignItems='flex-start';document.querySelector('.phone').style.borderRadius='0';document.querySelector('.phone').style.padding='0';document.querySelector('.screen').style.borderRadius='0';
+  document.querySelector('.bar').style.display='none'; document.querySelector('.note').style.display='none'; })();
+window.__saathi = {get step(){return STEPS[i].id}, get i(){return i}, STEPS};
+</script>
+</body>
+</html>
