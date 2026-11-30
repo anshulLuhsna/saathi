@@ -1,132 +1,145 @@
 # Saathi · साथी
 
-**A voice AI agent that helps elderly Indians use smartphone apps on their own, in their own language.**
+Saathi is a voice guide that helps elderly Indians use smartphone apps on their own, in their own language.
 
-Saathi sits on top of any app and talks the user through each screen, one step at a time. It rings the spot to tap and waits for them. **The user makes every tap and types every field.** Saathi stops before passwords, OTPs and payments, and explains why out loud.
+Saathi sits on top of an app and talks the user through each screen, one step at a time. It rings the spot to tap and waits. The user makes every tap and types every field. Saathi stops before passwords, OTPs, and payments, and says out loud why it stopped.
 
-The Round 2 prototype is a train-ticket booking flow in **Hindi and Marathi**. The full product is planned for any app and 10+ Indian languages.
+This repo holds the Round 2 prototype, a train-ticket booking flow in Hindi and Marathi. The full product is planned for any app and more than 10 Indian languages.
 
-> Demo of an IRCTC-style booking flow. It is not affiliated with IRCTC. Nothing is really booked or paid.
+> The demo is an IRCTC-style booking flow. It is not affiliated with IRCTC. Nothing is booked or paid.
 
----
+## Run it locally
 
-## Quick start
+The prototype is a static site. It needs no build step, no API keys, and no `.env` file, because all of Saathi's speech is pre-recorded and embedded in the page.
+
+With Docker:
 
 ```bash
-git clone https://github.com/Spartan-71/saathi.git
+git clone https://github.com/anshulLuhsna/saathi.git
 cd saathi
 docker compose up
 ```
 
-Open **http://localhost:8080**.
+Open http://localhost:8080. If port 8080 is taken, run `PORT=9090 docker compose up` and open http://localhost:9090.
 
-- **No API keys and no `.env` file are needed.** All of Saathi's speech is pre-recorded and built into the page.
-- Port 8080 already in use? Run `PORT=9090 docker compose up` and open http://localhost:9090.
-- **Without Docker:** run `python3 -m http.server 8080 -d design`, then open http://localhost:8080/prototype-live.html.
+Without Docker, serve the `design/` folder with any static server:
+
+```bash
+python3 -m http.server 8080 -d design
+```
+
+Then open http://localhost:8080/prototype-live.html.
 
 ## Deploy to Vercel
 
-The app is a static site, so there is no build step. [`vercel.json`](vercel.json) serves `design/` and sends `/` to the live prototype.
+[`vercel.json`](vercel.json) tells Vercel to serve `design/` and to send `/` to the live prototype. [`.vercelignore`](.vercelignore) keeps the build scripts and research files out of the upload.
 
-1. Import this repo at [vercel.com/new](https://vercel.com/new) and keep the defaults (Framework Preset: **Other**).
-2. Press **Deploy**. No environment variables are needed.
+1. Go to [vercel.com/new](https://vercel.com/new) and import this repo.
+2. Keep the defaults. The framework preset is **Other**, and no environment variables are needed.
+3. Click **Deploy**.
 
-From the command line, run `vercel --prod` in the repo root instead.
+Vercel then redeploys on every push to `main` and gives every other branch its own preview URL. To deploy from the terminal instead, run `vercel --prod` in the repo root.
 
 ## Try the demo
 
-The page shows a phone on the left and demo controls on the right.
+The page shows a phone on the left and demo controls on the right. Browsers play sound only after the first tap on the page, so start with a tap.
 
 1. On the phone, pick **हिंदी** or **मराठी**.
-2. Saathi greets the user and asks where they want to go. In **"She could say"**, pick an answer such as *"पुणे से मुंबई कल की टिकट चाहिए"*. You can also press **Space** to pick the first answer.
-3. Tap the **ringed target** each time Saathi asks, just as an elder would. Type in the fields yourself, because Saathi never fills them.
-4. Try the recovery paths too: a mumbled answer, a spoken OTP, or the Android **◁ back** button.
-5. Watch the **mic turn off** on the login and captcha steps, and the **hard stop** at payment.
+2. Saathi greets the user and asks where they want to go. Under **She could say**, pick an answer such as "पुणे से मुंबई कल की टिकट चाहिए". To pick the first answer, press **Space**.
+3. Each time Saathi asks, tap the ringed target, as an elder would. Type in the fields yourself. Saathi never fills them.
+4. Try the recovery paths: a mumbled answer, a spoken OTP, and the Android **◁** back button.
+5. Watch the mic turn off on the login and captcha steps, and the hard stop at payment.
 
-Other controls:
+The demo controls also include these:
 
 - **▶ Auto demo** plays the whole flow by itself.
-- **Answer with my real voice** uses Chrome's speech recognition instead of the answer list.
-- **Jump to step** goes straight to any step. **↺ Restart** starts over.
+- **Answer with my real voice** uses the browser's speech recognition instead of the answer list. It works in Chrome and Edge.
+- **Jump to step** goes straight to any step.
+- **↺ Restart** starts over.
 
 ## What the prototype covers
 
-There are 22 guided steps, each with recorded voice lines in both languages:
+The flow has 22 guided steps. Each step has recorded voice lines in Hindi and Marathi.
 
 | Stage | What Saathi does | What the user does |
 |---|---|---|
-| Trip | Hears "Pune to Mumbai, tomorrow" and reads it back | Confirms, then types From, To and the date |
+| Trip | Hears "Pune to Mumbai, tomorrow" and reads it back | Confirms, then types From, To, and the date |
 | Search | Rings the Search button | Taps it |
 | Results | Sums up the trains in one sentence and suggests one | Picks a train and a class |
-| Login | **Turns the mic off.** Asks the user to type their own password. | Types the password |
-| Passenger | Rings each field, says what goes in it, and reads it back | Types name and age, picks gender, seat and insurance |
+| Login | Turns the mic off and asks the user to type their own password | Types the password |
+| Passenger | Rings each field, says what goes in it, and reads it back | Types name and age, picks gender, seat, and insurance |
 | Review | Reads the whole booking back | Confirms |
-| Captcha | **Mic stays off** | Types the captcha |
-| Payment | **Stops.** Explains that money is involved and offers to send the details to a family member on WhatsApp. | Pays, or asks family first |
+| Captcha | Keeps the mic off | Types the captcha |
+| Payment | Stops, explains that money is involved, and offers to send the details to a family member on WhatsApp | Pays, or asks family first |
 
 Recovery lines cover silence, mumbles, wrong taps, a spoken secret ("don't say your OTP out loud"), and requests to repeat or slow down.
 
-## Safety principles
+## Safety rules
 
-These are the rules every screen and voice line follows. The full set is in [docs/design-rules.md](docs/design-rules.md).
+Every screen and voice line follows these rules. The full set is in [Claude.md](Claude.md).
 
-- **Guides, never drives.** Saathi never taps, types, selects or submits anything.
-- **Hard stop on money and secrets.** Payment, OTP, password and final-confirmation steps always stop and hand control back.
-- **Mic off on sensitive steps.** On password, OTP and captcha screens, Saathi doesn't listen.
-- **Says its limits out loud.** For example: *"I will never ask for your PIN or OTP."* This helps families trust it and helps elders spot scams.
-- **Built for elders.** Large type, high contrast, a slow speaking pace (0.85×), one instruction at a time, and a big tap button for every voice question.
+- **Saathi guides and never drives.** It never taps, types, selects, or submits anything.
+- **Money and secrets get a hard stop.** Payment, OTP, password, and final-confirmation steps always stop and hand control back to the user.
+- **The mic stays off on sensitive steps.** Saathi doesn't listen on password, OTP, and captcha screens.
+- **Saathi says its limits out loud.** For example, "I will never ask for your PIN or OTP." Families learn to trust it, and elders learn to spot scams.
+- **Every screen is built for elders.** Large type, high contrast, a slow speaking pace of 0.85×, one instruction at a time, and a big tap button for every voice question.
+
+## How it's built
+
+The prototype is one HTML page, [`design/prototype-live.html`](design/prototype-live.html), with no framework. The page embeds the voice clips as base64, along with the measured speech timing of each clip, so captions and highlights follow the real audio. The flow is a table of steps. Each step names a target to ring, its clips in each language, the answer it expects, and a `sensitive` flag that keeps the mic off.
+
+All clips play through one Web Audio context that opens on the first tap and stays running. The output device is already awake when a clip starts, so it doesn't cut off the first word.
+
+Cartesia Sonic rendered the clips at 0.85× speed, with the voice Sneha for Hindi and Tanvi for Marathi. To re-render them, copy `.env.example` to `.env`, add your `CARTESIA_API_KEY`, and run:
+
+```bash
+python3 design/tools/render_extra_clips.py
+python3 design/tools/clip_timing.py --inject design/prototype-live.html
+```
+
+The first script renders missing recovery and extra lines into `design/audio/`. The second script measures every clip and embeds the clips and their timing in the page.
+
+The full build is planned, not built. It adds a server-side voice pipeline: speech-to-text with fallbacks across Sarvam, Deepgram, and Cartesia, a rules parser with an optional LLM to read values out of speech, a code-enforced guard on critical steps, and redaction of spoken numbers. [docs/architecture.md](docs/architecture.md) and [docs/privacy.md](docs/privacy.md) describe it. [research/RECOMMENDATION.md](research/RECOMMENDATION.md) has the research and sources behind these choices.
 
 ## Repository layout
 
 ```
 saathi/
+├── Overview.md               # problem, users, impact (start here)
+├── Claude.md                 # build protocols for elders: safety, voice, visual rules
+├── Onboarding.md             # first-run "getting to know you" flow
+├── vercel.json               # Vercel: serve design/, / → prototype-live.html
 ├── docker-compose.yml        # nginx serving design/ on port 8080
-├── deploy/nginx.conf         # "/" → prototype-live.html
-├── .env.example              # optional key, used only by the clip-rendering scripts
-├── design/                   # everything the app serves
-│   ├── prototype-live.html   # ★ the live prototype (main screen)
+├── deploy/nginx.conf         # nginx: / → prototype-live.html
+├── .env.example              # optional key for the clip-rendering scripts
+├── design/                   # everything the site serves
+│   ├── prototype-live.html   # the live prototype (main page)
 │   ├── prototype.html        # earlier click-through
 │   ├── mockups.html          # three UI directions
 │   ├── mockups-v2.html       # chosen card design
 │   ├── onboarding-mockups.html
-│   ├── audio/                # Saathi's voice clips (hi/, mr/) and a listen page
-│   ├── golden-utterances.json# real speech-to-text transcripts used for matching
+│   ├── audio/                # voice clips (hi/, mr/, 41 each) and a listening page
+│   ├── golden-utterances.json  # real speech-to-text transcripts used for matching
 │   ├── SCRIPT.md             # every line Saathi speaks, accepted answers, recovery lines
 │   ├── VIDEO_SCRIPT.md       # demo video script
-│   ├── tools/                # clip timing and rendering scripts
+│   ├── tools/                # clip rendering and timing scripts (not deployed)
 │   └── video-screens/        # 35 film-order screens, animatic, renderer
 ├── docs/
-│   ├── overview.md           # problem, users, impact (start here)
-│   ├── design-rules.md       # build protocols for elders: safety, voice, visual rules
-│   ├── onboarding.md         # first-run "getting to know you" flow
 │   ├── architecture.md       # planned full-build architecture
 │   └── privacy.md            # planned privacy model
 ├── pitch/
 │   └── PITCH_DECK.md         # Round 2 pitch deck (Marp source)
 └── research/
-    ├── RECOMMENDATION.md     # voice stack, guardrails and build decisions, with sources
+    ├── RECOMMENDATION.md     # voice stack, guardrails, and build decisions, with sources
     ├── PITCH.md              # demo storyboard and deck outline
     ├── deck/                 # deck draft (HTML and PDF) with screenshots
     ├── probes/               # speech-to-text matching probe and prototype checks
     └── audio-samples/        # test clips used to compare speech-to-text providers
 ```
 
-With the app running, the other pages are served at the same address: `/prototype.html`, `/mockups.html`, `/mockups-v2.html`, `/onboarding-mockups.html` and `/audio/`.
-
-## How it's built
-
-**Prototype (this repo).** A single self-contained HTML page with no framework and no build step. The voice clips are embedded in the page as base64, along with their measured speech timing, so captions and highlights follow the real audio. The flow is a table of steps. Each step has a target to ring, clips in Hindi and Marathi, the answer it expects, and a `sensitive` flag that keeps the mic off. Real-voice mode uses the browser's Web Speech API.
-
-**Voice.** The clips were rendered with Cartesia Sonic (voices Sneha for Hindi and Tanvi for Marathi) at 0.85× speed. To re-render them, copy `.env.example` to `.env`, add a `CARTESIA_API_KEY`, and run:
-
-```bash
-python3 design/tools/render_extra_clips.py                                # render missing recovery and extra lines
-python3 design/tools/clip_timing.py --inject design/prototype-live.html   # embed clips and timing in the page
-```
-
-**Full build (planned).** A server-side voice pipeline: speech-to-text with fallbacks across Sarvam, Deepgram and Cartesia, a rules parser with an optional LLM to read values out of speech, a code-enforced guard on critical steps, and redaction of spoken numbers. See [docs/architecture.md](docs/architecture.md) and [docs/privacy.md](docs/privacy.md). The research behind these choices is in [research/RECOMMENDATION.md](research/RECOMMENDATION.md).
+The site also serves these pages at the same address: `/prototype.html`, `/mockups.html`, `/mockups-v2.html`, `/onboarding-mockups.html`, and `/audio/`.
 
 ## Pitch
 
-- Deck source: [pitch/PITCH_DECK.md](pitch/PITCH_DECK.md). Export it with `npx @marp-team/marp-cli@4.0.3 pitch/PITCH_DECK.md --pdf --allow-local-files`.
-- Deck draft (PDF): [research/deck/saathi-deck-draft.pdf](research/deck/saathi-deck-draft.pdf)
+- The deck source is [pitch/PITCH_DECK.md](pitch/PITCH_DECK.md). To export it as a PDF, run `npx @marp-team/marp-cli@4.0.3 pitch/PITCH_DECK.md --pdf --allow-local-files`.
+- The deck draft is [research/deck/saathi-deck-draft.pdf](research/deck/saathi-deck-draft.pdf).
