@@ -6,6 +6,8 @@ Saathi sits on top of an app and talks the user through each screen, one step at
 
 This repo holds the Round 2 prototype, a train-ticket booking flow in Hindi and Marathi. The full product is planned for any app and more than 10 Indian languages.
 
+**Live demo:** https://saathi-wispr.vercel.app/
+
 > The demo is an IRCTC-style booking flow. It is not affiliated with IRCTC. Nothing is booked or paid.
 
 ## Run it locally
