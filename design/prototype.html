@@ -216,11 +216,19 @@ function render(talking){
     app.scrollTop = Math.max(0, tgt.offsetTop - Math.max(8, (visH - tgt.offsetHeight)/2)); }
 }
 
+// Clips go through one AudioContext kept running from the first tap, so the output device
+// is already awake when a clip starts and the first word isn't swallowed.
+let actx=null;
+function audioCtx(){ try{ if(!actx){ actx=new (window.AudioContext||window.webkitAudioContext)();
+    const keep=actx.createConstantSource(), g=actx.createGain(); keep.offset.value=1; g.gain.value=1e-4; keep.connect(g).connect(actx.destination); keep.start(); }
+  if(actx.state==='suspended') actx.resume(); }catch(e){} }
+['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev, audioCtx, {capture:true, passive:true}));
 function play(clips, after){
   if (player){ player.onended=null; player.pause(); }
   let k=0; render(true);
   const next=()=>{ if(k>=clips.length){ player=null; render(false); after&&after(); return; }
     player = new Audio(`audio/${lang}/${clips[k++]}.mp3`);
+    if(actx && actx.state==='running'){ try{ actx.createMediaElementSource(player).connect(actx.destination); }catch(e){} }
     player.onended = ()=>setTimeout(next, 350); player.onerror = ()=>{ player=null; render(false); after&&after(); };
     player.play().catch(()=>{ player=null; render(false); after&&after(); }); };
   next();

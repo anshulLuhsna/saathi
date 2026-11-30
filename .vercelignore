@@ -1,0 +1,10 @@
+# Only design/ is served. Keep build scripts, research and raw assets out of the upload.
+design/tools/
+design/video-screens/renderer/
+research/
+pitch/
+deploy/
+docs/
+.env
+.env.*
+!.env.example

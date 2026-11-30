@@ -499,10 +499,18 @@ const cache = {};
 const rendered = name => !!(TIMING[lang]||{})[name];
 function estTiming(name){ const txt=CLIP[lang][name].join(' ').replace(/!/g,''); const segs=[]; let t=0.18;
   CLIP[lang][name].forEach(x=>{ const d=Math.max(0.6, x.replace(/\s/g,'').length*0.085); segs.push([+t.toFixed(3), +(t+d).toFixed(3)]); t+=d+0.25; }); return {d:+(t-0.07).toFixed(3), seg:segs, est:true}; }
-function clipEl(name){ const k=lang+'/'+name; if(!cache[k]){ const a=new Audio((AUDIO[lang]||{})[name] || `audio/${k}.mp3`); a.preload='auto'; cache[k]=a; } return cache[k]; }
+function clipEl(name){ const k=lang+'/'+name; if(!cache[k]){ const a=new Audio((AUDIO[lang]||{})[name] || `audio/${k}.mp3`); a.preload='auto'; cache[k]=a; } route(cache[k]); return cache[k]; }
 function preload(){ Object.keys(CLIP[lang]).forEach(clipEl); }
+/* One AudioContext, opened on the first tap and kept running with an inaudible signal, carries every clip.
+   Starting a fresh <audio> output per clip lets the device (Bluetooth, PulseAudio) wake up late and swallow the first word. */
 let actx=null;
-function earcon(up){ try{ actx = actx || new (window.AudioContext||window.webkitAudioContext)(); const t=actx.currentTime;
+function audioCtx(){ try{ if(!actx){ actx=new (window.AudioContext||window.webkitAudioContext)();
+    const keep=actx.createConstantSource(), g=actx.createGain(); keep.offset.value=1; g.gain.value=1e-4; keep.connect(g).connect(actx.destination); keep.start(); }
+  if(actx.state==='suspended') actx.resume(); }catch(e){} return actx; }
+function route(a){ if(a._routed || !actx || actx.state!=='running') return; // routing into a suspended context would play silence
+  try{ actx.createMediaElementSource(a).connect(actx.destination); a._routed=true; }catch(e){} }
+['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev, audioCtx, {capture:true, passive:true}));
+function earcon(up){ try{ audioCtx(); const t=actx.currentTime;
   [[up?660:880,0],[up?880:600,0.11]].forEach(([f,d])=>{ const o=actx.createOscillator(), g=actx.createGain(); o.frequency.value=f; o.type='sine';
     g.gain.setValueAtTime(0,t+d); g.gain.linearRampToValueAtTime(0.07,t+d+0.015); g.gain.exponentialRampToValueAtTime(0.0001,t+d+0.12);
     o.connect(g).connect(actx.destination); o.start(t+d); o.stop(t+d+0.14); }); }catch(e){} }
@@ -576,6 +584,7 @@ function playClip(name, ci, g, cues){
     tm.seg.forEach(([s,e])=>{ const i=document.createElement('i'); i.style.left=(s/tm.d*100)+'%'; i.style.width=((e-s)/tm.d*100)+'%'; bar.appendChild(i); });
     a.onended=()=>{ if(g===gen){ paintCaption(ci, 1e9); (cues||[]).forEach((c,n)=>{ if(c[0]===ci && !fired.has(n)){ fired.add(n); runCue(c[2]); } }); } finish(); };
     if(tm.est){ virt=performance.now(); logEv(`clip ${lang}/${name} not rendered yet → captions only (run tools/render_extra_clips.py)`); raf=requestAnimationFrame(tick); return; }
+    if(actx && actx.state==='suspended') actx.resume();
     const p=a.play();
     const fallback=err=>{ if(virt!==null||done) return; audioOK=false; const w=$('audiowarn'); w.hidden=false;
       w.querySelector('.why').textContent = err && err.name==='NotAllowedError' ? 'This browser blocked autoplay.' : 'This browser could not play the clip.'; virt=performance.now(); };

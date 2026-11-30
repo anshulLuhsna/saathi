@@ -24,6 +24,15 @@ Open **http://localhost:8080**.
 - Port 8080 already in use? Run `PORT=9090 docker compose up` and open http://localhost:9090.
 - **Without Docker:** run `python3 -m http.server 8080 -d design`, then open http://localhost:8080/prototype-live.html.
 
+## Deploy to Vercel
+
+The app is a static site, so there is no build step. [`vercel.json`](vercel.json) serves `design/` and sends `/` to the live prototype.
+
+1. Import this repo at [vercel.com/new](https://vercel.com/new) and keep the defaults (Framework Preset: **Other**).
+2. Press **Deploy**. No environment variables are needed.
+
+From the command line, run `vercel --prod` in the repo root instead.
+
 ## Try the demo
 
 The page shows a phone on the left and demo controls on the right.
