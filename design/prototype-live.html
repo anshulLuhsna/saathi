@@ -679,6 +679,7 @@ const foot=`<div class="demo-foot">Sample app · Not affiliated with IRCTC · No
 const bar=x=>`<div class="appbar"><span>${x.startsWith('←')?'':'☰'}</span><span>${x}</span><span class="sp"></span><span style="font-size:13px;opacity:.85">DEMO</span></div>`;
 const fv=(k,ph)=>filled[k]?`<div class="v" data-f="${k}">${VAL[k]}</div>`:`<div class="v ph" data-f="${k}">${ph}</div>`;
 const inp=(k,ph,extra='')=>`<div class="inp ${filled[k]?'':'ph'}" data-t="${k}" ${extra}><span data-f="${k}">${filled[k]?(k==='pass'?VAL.pass:VAL[k]):ph}</span></div>`;
+const fare=()=>filled.ins && VAL.ins==='Yes' ? '285.45' : '285';
 const SCREENS={
   search:()=>`${bar('Rail Ticket')}<div class="form">
      <div class="fld" data-t="from"><label>From</label>${fv('from','Station')}</div><div class="fld" data-t="to"><label>To</label>${fv('to','Station')}</div>
@@ -699,10 +700,10 @@ const SCREENS={
     ${inp('ins','Travel Insurance (₹0.45) ▾')}<div class="inp" data-t="confirm" style="font-size:13px"><span data-f="confirm">${filled.confirm?'☑':'☐'}</span> Book only if confirmed berths are allotted</div>
     <div class="inp ph">Nationality: India</div><button class="btn-or" data-t="continue">Continue</button></div>${foot}`,
   review:()=>`${bar('← Review Journey')}<div class="pform">
-    <div class="inp" data-t="summary" style="line-height:1.55;cursor:default">12124 DECCAN QUEEN · CC<br>PUNE 07:15 → CSMT 10:25 · 30 Nov<br>${VAL.name} · ${VAL.age} · F · ${filled.pref?VAL.pref:'No pref.'}<br>Insurance: ${filled.ins?VAL.ins:'No'}<br><b>Total ₹285.45</b></div>
+    <div class="inp" data-t="summary" style="line-height:1.55;cursor:default">12124 DECCAN QUEEN · CC<br>PUNE 07:15 → CSMT 10:25 · 30 Nov<br>${VAL.name} · ${VAL.age} · ${VAL.gender[0]} · ${filled.pref?VAL.pref:'No pref.'}<br>Insurance: ${filled.ins?VAL.ins:'No'}<br><b>Total ₹${fare()}</b></div>
     <div style="display:flex;gap:8px;align-items:center;margin:4px 0 8px"><div style="flex:0 0 auto;padding:8px 12px;background:repeating-linear-gradient(45deg,#e8ecf3 0 6px,#f6f8fb 6px 12px);border-radius:6px;font:italic 700 20px Georgia,serif;letter-spacing:4px;color:#334">${VAL.captcha}</div><span style="font-size:12px;color:#667085">Type the letters</span></div>
     ${inp('captcha','Enter Captcha 🔒')}<button class="btn-or" data-t="cont2">Continue</button></div>${foot}`,
-  payment:()=>`${bar('← Payment')}<div class="pay"><div class="tot">Total fare<br><b>₹285.45</b><br><span style="color:#475467;font-size:12px">Sample fare · incl. charges</span></div>
+  payment:()=>`${bar('← Payment')}<div class="pay"><div class="tot">Total fare<br><b>₹${fare()}</b><br><span style="color:#475467;font-size:12px">Sample fare · incl. charges</span></div>
     <div class="opt" data-t="upi">BHIM / UPI</div><div class="opt">Credit / Debit Card</div><div class="opt">Net Banking</div><div class="opt">Wallets</div><button class="btn-or">Pay &amp; Book</button></div>${foot}`
 };
 let curScreen='';
@@ -717,7 +718,7 @@ async function typeInto(k, g, cps=18){ filled[k]=true; const el=appIn.querySelec
 /* ---------- flow ---------- */
 let autoT=0;
 async function enter(i, opt={}){
-  cancel(); silStage=0; navRing(false); const g=gen; idx=i; missCount=opt.keepMiss?missCount:0; overrideClips=null; payGuide=false; rate=rate; closeSheet();
+  cancel(); silStage=0; navRing(false); fixFromReview=false; const g=gen; idx=i; missCount=opt.keepMiss?missCount:0; overrideClips=null; payGuide=false; rate=rate; closeSheet();
   $('reopen').hidden=true; card.hidden=false; $('endo').hidden=true;
   renderApp(); ring(null); renderCard();
   const s=step(); logEv(`step ${i+1}/${STEPS.length} · ${s.id}${s.sensitive?' · mic hard-off':''}${s.critical?' · CRITICAL: Saathi stops':''}`);
@@ -787,7 +788,7 @@ async function answer(r, g){
     case 'results_pick': if(r==='no'){ logEv('other trains have no AC seat → recommend this one again'); return recover(['r9_other_trains']); } return next();
     case 'name_check': if(r==='no') return enter(SIDX.name,{clips:['r15_fix_name']}); return next();
     case 'seat_note': if(r==='no') return enter(SIDX.seat); return next();
-    case 'review': if(r==='no'){ fixFromReview=true; return sayThenWait(['r14_fix_back']).then(()=>navRing(true)); } return next();
+    case 'review': if(r==='no'){ fixFromReview=true; return sayThenWait(['r14_fix_back']).then(ok=>ok&&navRing(true)); } return next();
   }
   return next();
 }
@@ -798,7 +799,7 @@ async function miss(){
   return recover(['r2_miss_again']);
 }
 async function recover(clips){ const g=gen; overrideClips=clips; renderAns(); const ok=await speak(clips); if(!ok||g!==gen) return; overrideClips=null; renderAns(); ring(step().target); openMic(g); }
-async function sayThenWait(clips, cues){ cancel(); const g=gen; const ok=await speak(clips, cues); if(!ok||g!==gen) return; mode='waiting'; renderHead(); renderWave(); renderCtl(); renderSay(); if(auto) autoT=setTimeout(()=>autoAct(g),1200); }
+async function sayThenWait(clips, cues){ cancel(); const g=gen; const ok=await speak(clips, cues); if(!ok||g!==gen) return false; mode='waiting'; renderHead(); renderWave(); renderCtl(); renderSay(); if(auto) autoT=setTimeout(()=>autoAct(g),1200); return true; }
 async function replay(){ cancel(); const g=gen; const s=step(); overrideClips=null; renderAns(); ring(null); const ok=await speak(s.clips, s.cues); if(ok && g===gen) after(g); }
 async function doStop(){ cancel(); auto=false; syncAuto(); const g=gen; logEv('STOP: audio cut, mic closed'); overrideClips=['r3_stopped']; renderAns();
   const ok=await speak(['r3_stopped']); if(!ok||g!==gen) return; mode='stopped'; renderHead(); renderWave(); renderCtl(); renderSay(); }
@@ -822,7 +823,7 @@ appEl.addEventListener('click', async e=>{
   if(s.kind==='tap' && t===s.target && ringOn){ cancel(); const g=gen; logEv(`she tapped ${t}`); ring(null); await loading(s.next==='results'?900:650, g); if(g===gen) enter(idx+1); return; }
   if(s.kind==='login' && (t==='user'||t==='pass') && !filled[t]){ logEv(`she types ${t==='pass'?'password (never heard, never logged)':'username'}`); await typeInto(t, g0, t==='pass'?9:14); if(t==='user') ring('pass'); else ring(null); return; }
   if(s.kind==='captcha'){
-    if(t==='captcha' && !filled.captcha){ stopAudio(); logEv('she types the captcha'); await typeInto('captcha', gen, 7); s.target='cont2'; ring('cont2'); s.target='captcha'; return; }
+    if(t==='captcha' && !filled.captcha){ cancel(); mode='waiting'; renderHead(); renderWave(); renderCtl(); renderSay(); logEv('she types the captcha'); await typeInto('captcha', gen, 7); s.target='cont2'; ring('cont2'); s.target='captcha'; return; }
     if(t==='cont2' && filled.captcha){ cancel(); const g=gen; ring(null); await loading(800,g); if(g===gen) enter(idx+1); return; }
   }
   if(s.kind==='stop' && t==='upi' && payGuide){ cancel(); logEv('she tapped UPI → payment app takes over; demo ends'); endDemo(); return; }
@@ -834,7 +835,7 @@ appEl.addEventListener('click', async e=>{
 const TYPE = {from:{text:'PUNE', pick:'PUNE JN. - PUNE (PUNE)'}, to:{text:'MUMBAI', pick:'C SHIVAJI MAH T - CSMT (MUMBAI)'}, name:{text:'Shanta Kulkarni'}, age:{text:'67', num:true}};
 const PICK = {gender:['Female','Male','Transgender'], pref:['Window','Aisle','No preference'], ins:['Yes','No']};
 function openSheet(t){
-  cancel(); mode='waiting'; renderHead(); renderWave(); renderCtl();
+  closeSheet(); cancel(); mode='waiting'; renderHead(); renderWave(); renderCtl();
   const d=document.createElement('div'); d.className='sheet'; d.style.position='absolute';
   const fld=appIn.querySelector(`[data-f="${t}"]`);
   if(PICK[t]){ d.innerHTML=`<div class="sh-t">${{gender:'Gender',pref:'Seat Preference',ins:'Travel Insurance (₹0.45)'}[t]}</div>${PICK[t].map(o=>`<div class="o" data-o="${o}">${o}</div>`).join('')}`; logEv(`she opens the app’s ${t} list`); }
@@ -904,7 +905,7 @@ async function autoAct(g){
     await wait(400); if(g!==gen||!sheet) return;
     const fin = sheet.querySelector('[data-sg]') || sheet.querySelector('[data-k="✓"]'); return moveFinger(fin).then(()=>fin.click()); }
   if(s.kind==='login'){ await fingerTap('user', true); await wait(900); if(g!==gen) return; await fingerTap('pass', true); await wait(900); if(g!==gen) return; return fingerTapCard('done'); }
-  if(s.kind==='captcha'){ await fingerTap('captcha', true); await wait(1100); if(g!==gen) return; return fingerTap('cont2'); }
+  if(s.kind==='captcha'){ await fingerTap('captcha', true); g=gen; await wait(1100); if(g!==gen) return; return fingerTap('cont2'); }
   if(s.kind==='stop'){ if(!payGuide){ await wait(1200); if(g!==gen) return; return fingerTapCard('show'); } return fingerTap('upi'); }
 }
 function finger(){ let f=$('finger'); if(!f){ f=document.createElement('span'); f.id='finger'; f.className='finger'; $('screen').appendChild(f); f.style.left='300px'; f.style.top='760px'; } return f; }
